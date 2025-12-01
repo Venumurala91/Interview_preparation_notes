@@ -18,6 +18,8 @@ Admins can manage image collections, users, and logs — all via a **unified Fas
 * **SQLAlchemy** → Meta + Audit Data
 * **FastAPI** → REST Backend & Authentication
 
+**NumPy** is used for image representation and vector math. OpenCV loads images as NumPy arrays, InsightFace produces embeddings as NumPy vectors, and NumPy handles all linear algebra operations like preprocessing, normalization, and L2 distance computation. Without NumPy, fast numerical processing wouldn't be possible.
+
 ---
 
 ## ⚙️ Tech Highlights
@@ -103,6 +105,287 @@ Admins can manage image collections, users, and logs — all via a **unified Fas
       |
 [Matched Previews Displayed to User]
 ```
+
+7. What index type do you use in Milvus and why?
+
+IVF_FLAT — provides balanced performance and accuracy for medium-large datasets.
+
+🚀 What is IVF_FLAT in Milvus?
+
+IVF_FLAT stands for Inverted File Index with Flat (brute-force) search inside each cluster.
+
+It works in two steps:
+
+Clusters the vector space into many buckets (nlist clusters).
+
+At search time, it only searches a few relevant clusters (nprobe), instead of scanning the whole database.
+------------------------------------------------------------------------------------------------------------
+metric_type tells Milvus how to measure similarity between two embeddings.
+
+Face embeddings (like from InsightFace) are just vectors.
+To know whether two faces match, Milvus needs a way to compute "how close" two vectors are.
+
+This is what metric_type controls.
+
+⭐ The 3 most common metric types
+1) L2 (Euclidean Distance)
+
+Measures straight-line distance between two vectors.
+
+Smaller = more similar
+
+Used when embeddings are not normalized.
+metric_type decides how vector similarity is calculated. Without it, Milvus wouldn't know how to find matching faces.
+
+------------------------------------------------------------------------------------------------------------
+Great — here is a **very clear, short, step-by-step real example** showing:
+
+* how an **input image** becomes an **embedding**
+* how this embedding is **compared** with **stored embeddings**
+* which **library** does what
+* and a tiny numeric example so you finally *see* how matching works.
+
+This will make the whole pipeline crystal clear.
+
+---
+
+# 🖼️ **Example Scenario**
+
+You have three images stored in the system:
+
+```
+A.jpg → embedding A
+B.jpg → embedding B
+C.jpg → embedding C
+```
+
+You now upload:
+
+```
+query.jpg
+```
+
+Your system must find which stored image matches the query.
+
+---
+
+# 🔥 Full Step-by-Step (with libraries)
+
+## **Step 1 — Read image → NumPy array**
+
+**Library:** OpenCV (`cv2`)
+
+```python
+img = cv2.imread("query.jpg")
+```
+
+OpenCV loads image as a **NumPy array**:
+
+```
+shape: (height, width, 3)
+dtype: uint8
+```
+
+---
+
+## **Step 2 — Detect face in the image**
+
+**Library:** InsightFace (FaceAnalysis)
+
+```python
+faces = model.get(img)
+face = faces[0]
+```
+
+InsightFace gives:
+
+* bounding box (where the face is)
+* aligned crop internally
+* landmarks
+* **embedding (`face.normed_embedding`)**
+
+---
+
+## **Step 3 — Extract embedding for the face**
+
+**Library:** InsightFace
+
+```python
+embedding_q = face.normed_embedding
+```
+
+Here is a **tiny fake example of an embedding** (shortened to 6-dim for demonstration):
+
+```
+Query embedding:
+[0.12, -0.33, 0.88, 0.55, -0.21, 0.44]
+```
+
+Actual InsightFace outputs **512-dim** vectors.
+
+---
+
+## **Step 4 — Milvus stores embeddings for all images**
+
+Stored embeddings example (made short for explanation):
+
+```
+A.jpg → [0.13, -0.30, 0.87, 0.53, -0.20, 0.43]
+B.jpg → [-0.55, 0.12, -0.44, 0.10, 0.23, -0.15]
+C.jpg → [0.02, 0.50, 0.12, -0.77, 0.33, 0.08]
+```
+
+Inside Milvus collection, each row looks like:
+
+| pk_id | image_path   | embedding (float_vector) |
+| ----- | ------------ | ------------------------ |
+| 1     | images/A.jpg | vector(512 floats)       |
+| 2     | images/B.jpg | vector(512 floats)       |
+| 3     | images/C.jpg | vector(512 floats)       |
+
+**Library:** `pymilvus`
+
+---
+
+## **Step 5 — Send query embedding to Milvus**
+
+Your code:
+
+```python
+result = collection.search([embedding_q], anns_field="embedding", limit=100)
+```
+
+Milvus now does this:
+
+### 🔍 Search = compare query embedding with ALL stored embeddings
+
+Comparison uses **metric_type** (L2 or IP).
+
+---
+
+# 💥 Let's do a small real numeric comparison example
+
+### Query:
+
+```
+Q = [0.12, -0.33, 0.88, 0.55, -0.21, 0.44]
+```
+
+### Stored:
+
+```
+A = [0.13, -0.30, 0.87, 0.53, -0.20, 0.43]
+B = [-0.55, 0.12, -0.44, 0.10, 0.23, -0.15]
+C = [0.02, 0.50, 0.12, -0.77, 0.33, 0.08]
+```
+
+---
+
+# 📏 **Step 6 — Calculate distance (example using L2)**
+
+### L2 distance(Q, A)
+
+```
+= sqrt((0.12-0.13)^2 + (-0.33+0.30)^2 + ...)
+= sqrt(0.0001 + 0.0009 + ... )
+= 0.05   ← very small → VERY similar
+```
+
+### L2 distance(Q, B)
+
+```
+= 2.1  ← far
+```
+
+### L2 distance(Q, C)
+
+```
+= 1.8  ← far
+```
+
+---
+
+# 🧠 Milvus search returns results sorted by distance:
+
+```
+1) A.jpg  distance=0.05
+2) C.jpg  distance=1.8
+3) B.jpg  distance=2.1
+```
+
+This is exactly what your code receives:
+
+```python
+for hit in results:
+    print(hit.entity.get("image_path"), hit.distance)
+```
+
+---
+
+# 🎯 **Step 7 — Apply Distance Threshold**
+
+You set:
+
+```
+DISTANCE_THRESHOLD = 1.0
+```
+
+Check each distance:
+
+| Image | Distance | < 1.0 ? | Match?       |
+| ----- | -------- | ------- | ------------ |
+| A.jpg | 0.05     | YES     | ✅ True Match |
+| C.jpg | 1.8      | NO      | ❌ Ignore     |
+| B.jpg | 2.1      | NO      | ❌ Ignore     |
+
+So the only valid match is:
+
+👉 **A.jpg**
+
+---
+
+# 🎉 Final Output Returned to the User
+
+Your API returns:
+
+```json
+{
+  "status": "1 potential match found",
+  "results": [
+    {
+      "image_path": "images/A.jpg",
+      "distance": 0.05,
+      "web_path": "/images_preview/collection/A.jpg"
+    }
+  ]
+}
+```
+
+---
+
+# 🧱 **Here’s exactly which library handled each step**
+
+| Step              | What happens                           | Library                  |
+| ----------------- | -------------------------------------- | ------------------------ |
+| Read Image        | JPEG → NumPy array                     | **OpenCV (cv2)**         |
+| Detect Face       | Find face in image                     | **InsightFace**          |
+| Extract Embedding | Convert face to 512-D vector           | **InsightFace**          |
+| Normalize Vector  | common for ArcFace                     | **InsightFace**          |
+| Store Embedding   | Insert into DB                         | **Milvus (pymilvus)**    |
+| Search Embedding  | Compare vector with all stored vectors | **Milvus search engine** |
+| Sort & Filter     | Remove bad matches                     | Your Python code         |
+| Return Results    | JSON API response                      | **FastAPI**              |
+
+---
+
+# 🔥 One-sentence summary
+
+**Your input image → InsightFace creates embedding → Milvus compares it with all stored embeddings → smallest distance means closest match → threshold filters good vs bad matches.**
+
+---
+
+If you want, I can draw a **diagram** showing the full pipeline visually.
+
 
 ---
 
