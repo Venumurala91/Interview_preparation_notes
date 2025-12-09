@@ -233,3 +233,307 @@ To return a readable string showing the object’s key information.
 | **Nehish Technologies (Pune)** | AI + LLMs + Vector DB | RAG, Embeddings, Milvus, Chunking, Tokens      |
 
 ---
+
+
+
+### Brixbit.io (chennai)- company interview questions and answers 
+
+
+what is python and what is frameworks 
+
+
+
+### What is **Python language**? 🐍  
+**Python** is a **programming language**.  
+It defines **rules and syntax** that let you write instructions for a computer.
+
+**Key features of Python:**
+- Easy to read and write
+- Interpreted (runs line by line)
+- General-purpose (web, data science, AI, automation, games, etc.)
+- Large standard library
+
+**Example (Python language):**
+```python
+print("Hello, world!")
+```
+This is pure Python code using the language itself.
+
+---
+
+### What are **Python frameworks**? 🧩  
+A **Python framework** is a **set of tools, libraries, and rules built using Python** to help you build applications **faster and more easily**.
+
+Frameworks provide:
+- Pre-written code
+- Project structure
+- Built-in solutions for common problems (routing, database, security, etc.)
+
+**Examples of Python frameworks:**
+- **Django** – full-stack web framework
+- **Flask** – lightweight web framework
+- **FastAPI** – modern API framework
+- **Pandas** – data analysis framework
+- **TensorFlow / PyTorch** – machine learning frameworks
+
+---
+
+### Difference between **Python language** and **Python frameworks**
+
+| Aspect | Python Language | Python Framework |
+|------|----------------|------------------|
+| What it is | A programming language | A tool built using Python |
+| Purpose | Write programs | Build applications faster |
+| Dependency | Independent | Depends on Python |
+| Scope | Basic logic & syntax | Provides structure & features |
+| Example | `if`, `for`, functions | Django, Flask, FastAPI |
+
+---
+
+### Simple analogy 🚗  
+- **Python language** = **English grammar**
+- **Python framework** = **A book template (novel, newspaper, magazine)**  
+Grammar lets you write sentences, templates help you write faster and in a structured way.
+
+---
+
+
+
+what is abstract method in python ?
+
+
+Can we create object of abstract class?
+
+**No ❌ — you cannot create (instantiate) an object of a class that has an abstract method.**
+
+---
+
+## Why?
+
+A class that contains **at least one abstract method** is considered an **abstract class**.
+Python **prevents creating objects** of such classes because they are **incomplete**.
+
+---
+
+## Example
+
+```python
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def make_sound(self):
+        pass
+```
+
+### Attempt to Create an Object
+
+```python
+a = Animal()   # ❌ Not allowed
+```
+
+**Error:**
+
+```
+TypeError: Can't instantiate abstract class Animal with abstract method make_sound
+```
+
+---
+
+## ✅ When CAN You Create an Object?
+
+You can create an object **only after all abstract methods are implemented** in a subclass.
+
+```python
+class Dog(Animal):
+    def make_sound(self):
+        return "Bark"
+
+d = Dog()   # ✅ Allowed
+print(d.make_sound())
+```
+
+---
+
+## Special Case: Abstract Method With Implementation
+
+Even if an abstract method has a body, **you still cannot instantiate the class**:
+
+```python
+class Vehicle(ABC):
+
+    @abstractmethod
+    def start(self):
+        print("Starting...")
+```
+
+```python
+v = Vehicle()  # ❌ Still not allowed
+```
+
+---
+
+## Summary
+
+| Question                                | Answer                                         |
+| --------------------------------------- | ---------------------------------------------- |
+| Can we create object of abstract class? | ❌ No                                           |
+| Why?                                    | It has unimplemented abstract methods          |
+| When allowed?                           | After subclass implements all abstract methods |
+
+---
+
+### ✅ One-Line Answer (for exams/interviews):
+
+> **No, we cannot create an object of a class containing abstract methods because it is incomplete and meant to be implemented by subclasses.**
+
+An Abstract Base Class (ABC) defines methods that must be implemented by its subclasses, ensuring that the subclasses follow a consistent structure. ABCs allow you to define common interfaces that various subclasses can implement while enforcing a level of abstraction.
+
+Python provides the abc module to define ABCs and enforce the implementation of abstract methods in subclasses.
+
+Example: This example shows an abstract class Animal with an abstract method sound() and a concrete subclass Dog that implements it.
+
+Abstract Methods
+Abstract methods are methods that are defined in an abstract class but do not have an implementation. They serve as a blueprint for the subclasses, ensuring that they provide their own implementation.
+
+from abc import ABC, abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass 
+
+class Dog(Animal):
+    def sound(self):
+        return "Bark"
+
+dog = Dog()
+print(dog.sound())
+
+## Abstract Method in Python
+
+An abstract method in Python is a method that is declared in an abstract class but does not contain an implementation. It is essentially a blueprint for a method that subclasses must implement.
+
+**Key characteristics:**
+- Declared using the `@abstractmethod` decorator from the `abc` module.
+- An abstract class (a class with at least one abstract method) cannot be instantiated directly.
+- Subclasses must provide concrete implementations for all inherited abstract methods.
+
+**Purpose:**
+Abstract methods enforce a common interface or contract across a hierarchy of classes, ensuring that all subclasses implement specific functionalities.
+
+---
+
+### Can we create an object of an abstract class?
+
+**No ❌ — you cannot create (instantiate) an object of a class that has an abstract method.**
+
+---
+
+#### Why?
+
+A class that contains **at least one abstract method** is considered an **abstract class**. Python **prevents creating objects** of such classes because they are **incomplete**; they contain methods that have been declared but not yet implemented.
+
+---
+
+#### Example
+
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        pass
+
+# Attempt to Create an Object
+# s = Shape()   # This would raise a TypeError
+```
+
+**Error when attempting to instantiate `Shape`:**
+```
+TypeError: Can't instantiate abstract class Shape with abstract methods area, perimeter
+```
+
+---
+
+#### ✅ When CAN You Create an Object?
+
+You can create an object **only after all abstract methods are implemented** in a concrete subclass.
+
+```python
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+r = Rectangle(10, 5)   # ✅ Allowed
+print(f"Rectangle Area: {r.area()}")
+print(f"Rectangle Perimeter: {r.perimeter()}")
+```
+
+---
+
+#### Special Case: Abstract Method With Implementation
+
+Even if an abstract method has a default body, **you still cannot instantiate the abstract class itself**:
+
+```python
+class Logger(ABC):
+    @abstractmethod
+    def log(self, message):
+        print(f"Default log: {message}")
+
+# l = Logger()  # ❌ Still not allowed
+```
+
+---
+
+#### Summary
+
+| Question                                | Answer                                         |
+| :-------------------------------------- | :--------------------------------------------- |
+| Can we create object of abstract class? | ❌ No                                           |
+| Why?                                    | It has unimplemented abstract methods          |
+| When allowed?                           | After subclass implements all abstract methods |
+
+---
+
+##### ✅ One-Line Answer (for exams/interviews):
+
+> **No, we cannot create an object of a class containing abstract methods because it is incomplete and meant to be implemented by subclasses.**
+
+An Abstract Base Class (ABC) defines methods that must be implemented by its subclasses, ensuring that the subclasses follow a consistent structure. ABCs allow you to define common interfaces that various subclasses can implement while enforcing a level of abstraction.
+
+Python provides the `abc` module to define ABCs and enforce the implementation of abstract methods in subclasses.
+
+**Example:** This example shows an abstract class `Animal` with an abstract method `sound()` and a concrete subclass `Dog` that implements it.
+
+**Abstract Methods**
+Abstract methods are methods that are defined in an abstract class but do not have an implementation. They serve as a blueprint for the subclasses, ensuring that they provide their own implementation.
+
+```python
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+
+class Dog(Animal):
+    def sound(self):
+        return "Bark"
+
+dog = Dog()
+print(dog.sound())
+```
