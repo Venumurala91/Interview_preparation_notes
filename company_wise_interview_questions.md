@@ -567,3 +567,43 @@ what is rate limiting
 
 # outer()
 # print(X)
+
+
+Zucol company interview questions 
+
+1st round
+what is RAG and DJango , frameworks in python and challenges faced
+what are the libraries did you used and why 
+what is multiprocessing and multithreading
+what are the AWS you know 
+ABout projects
+
+
+2nd ROund
+write a code with fast api with user creation api 
+
+3rd round
+what is DJango, celery and Redis 
+what are the voice tools u have used 
+how u connected twillio (NGROK)
+  ngrok is a tool that lets you expose a local server running on your machine to the public internet using a secure tunnel.
+
+  ngrok creates a public URL that forwards traffic to your local application.
+what are the channels in Django and middlwares
+--------------------------------------------------------------------
+
+
+TCS
+what is AI , GENAI , ML and DL
+what is the differecen between GENAI and RAG 
+what is Embedding
+what is chunking
+what is chunking overlap 
+what happens if any usersl query will get more context when we have only token 2048 but we got 4500 context how did you handles ?
+	myans: we can search few chunks and we will get top k chunks . remaining chunks also we will have important content then how did you handled 
+what is chunking types and retrival types 
+what is Vector Database and Vector store and what we can store inside both vector database and store
+what is Similarity search and what type of similarity search did you use and why 
+what embedding model and chunking library have you used and why 
+what vector database have you used and why 
+write a  python code to muliply 2 x 2 matrix with normal python code and using numpy 
