@@ -537,3 +537,33 @@ class Dog(Animal):
 dog = Dog()
 print(dog.sound())
 ```
+
+
+KTree Computer Solutions interview questions 
+
+what is decorator
+what is generator 
+list comprehension 
+list vs tuple 
+what is Django , flask , ORM 
+what is CSRF, Throttling, Middlewares
+what is rate limiting
+
+# a=[1,2,3]
+# b=a
+# b.append(4)
+# print(a)
+# print(b)
+
+
+# X=10
+
+# def outer():
+#     X=20
+#     def inner():
+#         print(X)
+    
+#     inner()
+
+# outer()
+# print(X)

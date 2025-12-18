@@ -426,3 +426,28 @@ To randomly select a Gemini model from the pool.
 If you want, I can prepare a **one-line purpose** for each library in a table.
 
 If you want, I can draw this into a **flowchart**, or convert it into **documentation**, or generate a **diagram** explaining the entire system.
+
+
+PDF file
+ ↓
+Read as bytes
+ ↓
+Open PDF using PyMuPDF
+ ↓
+Load page
+ ↓
+Render page as image (high DPI)
+        Why Matrix(2.0, 2.0) Is Important 🔥
+
+          Say this if asked:
+
+          “Scaling the PDF page increases resolution, which improves text clarity and OCR accuracy, especially for small fonts.”
+ ↓
+Convert to PNG bytes
+ ↓
+Convert to PIL Image
+ ↓
+OCR processing
+
+
+For this OCR i have used Openai first all images are converted to base64 and then i have passs
