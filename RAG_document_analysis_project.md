@@ -109,3 +109,5 @@ Yes — this project is **a RAG-based Document Analysis System**.
 
 > The **“Document Analyzer”** in your PDF is a **Retrieval-Augmented Generation (RAG)** system designed for **multi-document understanding, comparison, and Q&A** using **LLMs + FAISS embeddings**.
 
+
+

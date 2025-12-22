@@ -4,31 +4,39 @@
 
 ---
 
-## 🏢 **Algo Fusion Technologies – Interview Notes**
+## 🏢 Algo Fusion Technologies – Interview Notes
 
-### 🧩 **Topics Discussed**
+### 🧩 Topics Discussed
 
-1. **Project Discussions**
-   - Detailed explanation of projects handled.
-   - Technologies, architecture, and scalability.
+#### 1. Project Discussions
+- Detailed explanation of projects handled
+- Technologies, architecture, and scalability
 
-2. **JWT Authentication**
-   - **Modules Used:**  
-     `djangorestframework-simplejwt`, `rest_framework`, and `jwt`  
-   - Used for secure token-based authentication in Django REST APIs.
 
-3. **Python Slicing (Coding Problem – 1)**
-   - Used for accessing subsets of lists, strings, or tuples.  
-     Example:  
-     ```python
-     arr = [1, 2, 3, 4, 5]
-     print(arr[1:4])  # [2, 3, 4]
-     ```
+#### 2. JWT Authentication
+**Modules Used:**
+- `djangorestframework-simplejwt`
+- `rest_framework`
+- `jwt`
 
-4. **Decorator (Coding Problem – 1)**
-   - A function that wraps another function to modify its behavior.  
-     Example:  
-     ```python
+**Purpose:** Used for secure token-based authentication in Django REST APIs
+
+
+#### 3. Python Slicing (Coding Problem – 1)
+Used for accessing subsets of lists, strings, or tuples.
+
+**Example:**
+```python
+arr = [1, 2, 3, 4, 5]
+print(arr[1:4])  # [2, 3, 4]
+```
+
+
+#### 4. Decorator (Coding Problem – 1)
+A function that wraps another function to modify its behavior.
+
+**Example:**
+```python
      def deco(func):
          def wrapper():
              print("Before")
@@ -47,25 +55,34 @@
      # After
      ```
 
-5. **Validations**
-   - Implemented at serializer and model level in Django REST Framework to ensure data integrity.
 
-6. **Serializers**
-   - Used to convert complex data types (like QuerySets or Models) into JSON.  
-     Example: `from rest_framework import serializers`
+#### 5. Validations
+Implemented at serializer and model level in Django REST Framework to ensure data integrity.
 
-7. **Django Libraries Used**
-   - `djangorestframework`  
-   - `django-cors-headers`  
-   - `django-filter`  
-   - `rest_framework_simplejwt`  
-   - `Pillow` (for image handling)
 
-8. **NumPy & Pandas – Brief**
-   - **NumPy:** Used for numerical computations and array manipulations.  
-   - **Pandas:** Used for data analysis and handling tabular data using `DataFrame`.
+#### 6. Serializers
+Used to convert complex data types (like QuerySets or Models) into JSON.
 
-9. **MySQL Queries (Using Joins & Clauses)**
+**Example:** `from rest_framework import serializers`
+
+
+#### 7. Django Libraries Used
+- `djangorestframework`
+- `django-cors-headers`
+- `django-filter`
+- `rest_framework_simplejwt`
+- `Pillow` (for image handling)
+
+
+#### 8. NumPy & Pandas – Brief
+**NumPy:**
+- Used for numerical computations and array manipulations
+
+**Pandas:**
+- Used for data analysis and handling tabular data using `DataFrame`
+
+
+#### 9. MySQL Queries (Using Joins & Clauses)
    ```sql
    -- INNER JOIN
    SELECT employees.name, departments.dept_name
@@ -76,17 +93,21 @@
    SELECT * FROM employees WHERE salary > 50000;
    ```
 
-10. **Inheritance and Its Types**
 
-    * **Single Inheritance:** One class inherits another.
-    * **Multiple Inheritance:** A class inherits from multiple classes.
-    * **Multilevel Inheritance:** Inheritance chain across multiple levels.
-    * **Hierarchical Inheritance:** Multiple classes inherit from one base class.
+#### 10. Inheritance and Its Types
 
-11. **Singleton Architecture**
+**Types of Inheritance:**
+- **Single Inheritance:** One class inherits another
+- **Multiple Inheritance:** A class inherits from multiple classes
+- **Multilevel Inheritance:** Inheritance chain across multiple levels
+- **Hierarchical Inheritance:** Multiple classes inherit from one base class
 
-    * Design pattern ensuring only one instance of a class exists.
-      Example:
+
+#### 11. Singleton Architecture
+
+Design pattern ensuring only one instance of a class exists.
+
+**Example:**
 
       ```python
       class Singleton:
@@ -146,82 +167,89 @@ To return a readable string showing the object’s key information.
 
 ---
 
-## 📅 **01-10-2025 – Nehish Technologies (Pune) Interview**
+## 📅 01-10-2025 – Nehish Technologies (Pune) Interview
 
-### 🧩 **AI & LLM Focused Questions**
+### 🧩 AI & LLM Focused Questions
 
-1. **Explain your Face Search AI Project**
+#### 1. Explain your Face Search AI Project
+- Explained architecture, embedding generation, Milvus integration, and search flow
 
-   * Explained architecture, embedding generation, Milvus integration, and search flow.
 
-2. **How Image Embeddings Work**
+#### 2. How Image Embeddings Work
+- Each image is converted into a numeric vector representation using deep learning models like `Insightface` or `ResNet`
 
-   * Each image is converted into a numeric vector representation using deep learning models like `Insightface` or `ResNet`.
 
-3. **How You Get All Embeddings**
+#### 3. How You Get All Embeddings
+- By iterating through all images, encoding them via a pretrained model, and storing in a vector database
 
-   * By iterating through all images, encoding them via a pretrained model, and storing in a vector database.
 
-4. **What Embedding Model You Used**
+#### 4. What Embedding Model You Used
+- Used **`insightface(buffalo_l)`** face recognition model (based on ResNet architecture)
 
-   * Used **`insightface(buffalo_l)`** face recognition model (based on ResNet architecture).
 
-5. **Why You Chose Milvus Database**
+#### 5. Why You Chose Milvus Database
+- Optimized for **vector similarity search** — efficient for finding similar embeddings quickly
 
-   * Optimized for **vector similarity search** — efficient for finding similar embeddings quickly.
 
-6. **How You Created Schema in Milvus**
+#### 6. How You Created Schema in Milvus
 
-   ```python
-   fields = [
-                FieldSchema(name="pk_id", dtype=DataType.INT64, is_primary=True, auto_id=True),
-                FieldSchema(name="image_path", dtype=DataType.VARCHAR, max_length=1024),
-                FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=VECTOR_DIMENSION)
-            ]
-            schema = CollectionSchema(fields, f"Face search collection: {self.collection_name}")
-            self.collection = Collection(name=self.collection_name, schema=schema)
-            index_params = {"metric_type": METRIC_TYPE, "index_type": "IVF_FLAT", "params": {"nlist": 1024}}
-            self.collection.create_index(field_name="embedding", index_params=index_params)
-   ```
+```python
+fields = [
+    FieldSchema(name="pk_id", dtype=DataType.INT64, is_primary=True, auto_id=True),
+    FieldSchema(name="image_path", dtype=DataType.VARCHAR, max_length=1024),
+    FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=VECTOR_DIMENSION)
+]
+schema = CollectionSchema(fields, f"Face search collection: {self.collection_name}")
+self.collection = Collection(name=self.collection_name, schema=schema)
+index_params = {"metric_type": METRIC_TYPE, "index_type": "IVF_FLAT", "params": {"nlist": 1024}}
+self.collection.create_index(field_name="embedding", index_params=index_params)
+```
 
-7. **What Is RAG (Retrieval-Augmented Generation)**
 
-   * Combines **retrieval** (fetching context from documents) + **generation** (LLM response).  
-     Helps LLMs answer from external knowledge sources.
+#### 7. What Is RAG (Retrieval-Augmented Generation)
+- Combines **retrieval** (fetching context from documents) + **generation** (LLM response)
+- Helps LLMs answer from external knowledge sources
 
-8. **When Passing a PDF – How Text Converts to Embeddings**
 
-   * Steps:
-     1. Extract text using OCR or PDF parser.
-     2. Split text into chunks.
-     3. Convert chunks into vector embeddings using a model like `text-embedding-3-large`.
-     4. Store vectors in a vector DB (Milvus, Pinecone, FAISS).
+#### 8. When Passing a PDF – How Text Converts to Embeddings
 
-9. **What Is a Token & Why Convert Text to Tokens**
+**Steps:**
+1. Extract text using OCR or PDF parser
+2. Split text into chunks
+3. Convert chunks into vector embeddings using a model like `text-embedding-3-large`
+4. Store vectors in a vector DB (Milvus, Pinecone, FAISS)
 
-   * Tokens are **basic text units (words/subwords)** that models understand.  
-   * Text is converted to tokens before being fed into an LLM.
 
-10. **What Is Chunking & Chunk Overlap**
+#### 9. What Is a Token & Why Convert Text to Tokens
+- Tokens are **basic text units (words/subwords)** that models understand
+- Text is converted to tokens before being fed into an LLM
 
-    * **Chunking:** Splitting text into smaller parts (like paragraphs) for processing.  
-    * **Overlap:** A small repeated section between chunks to preserve context continuity.
 
-11. **Output of This Code**
-    ```python
-    func = []
-    for i in range(3):
-        func.append(lambda: i)
-    print([f() for f in func])
-    ```
+#### 10. What Is Chunking & Chunk Overlap
 
-    **Output:**
-    ```
-    [2, 2, 2]
-    ```
+**Chunking:**
+- Splitting text into smaller parts (like paragraphs) for processing
 
-    🧠 **Explanation:**  
-    Each lambda closes over the same `i` (which becomes 2 after loop ends).
+**Overlap:**
+- A small repeated section between chunks to preserve context continuity
+
+
+#### 11. Output of This Code
+
+```python
+func = []
+for i in range(3):
+    func.append(lambda: i)
+print([f() for f in func])
+```
+
+**Output:**
+```
+[2, 2, 2]
+```
+
+**🧠 Explanation:**
+Each lambda closes over the same `i` (which becomes 2 after loop ends).
 
 ---
 
@@ -234,16 +262,12 @@ To return a readable string showing the object’s key information.
 
 ---
 
+## 🏢 Brixbit.io (Chennai) – Interview Questions and Answers
 
+### Q1: What is Python and what are frameworks? 
 
-### Brixbit.io (chennai)- company interview questions and answers 
+#### What is Python language? 🐍
 
-
-what is python and what is frameworks 
-
-
-
-### What is **Python language**? 🐍  
 **Python** is a **programming language**.  
 It defines **rules and syntax** that let you write instructions for a computer.
 
@@ -261,10 +285,11 @@ This is pure Python code using the language itself.
 
 ---
 
-### What are **Python frameworks**? 🧩  
+#### What are Python frameworks? 🧩
+
 A **Python framework** is a **set of tools, libraries, and rules built using Python** to help you build applications **faster and more easily**.
 
-Frameworks provide:
+**Frameworks provide:**
 - Pre-written code
 - Project structure
 - Built-in solutions for common problems (routing, database, security, etc.)
@@ -276,9 +301,10 @@ Frameworks provide:
 - **Pandas** – data analysis framework
 - **TensorFlow / PyTorch** – machine learning frameworks
 
+
 ---
 
-### Difference between **Python language** and **Python frameworks**
+#### Difference between Python language and Python frameworks
 
 | Aspect | Python Language | Python Framework |
 |------|----------------|------------------|
@@ -290,36 +316,38 @@ Frameworks provide:
 
 ---
 
-### Simple analogy 🚗  
+#### Simple analogy 🚗
 - **Python language** = **English grammar**
-- **Python framework** = **A book template (novel, newspaper, magazine)**  
+- **Python framework** = **A book template (novel, newspaper, magazine)**
+
 Grammar lets you write sentences, templates help you write faster and in a structured way.
+
 
 ---
 
+### Q2: What is abstract method in Python?
 
-
-what is abstract method in python ?
-
-
-Can we create object of abstract class?
+#### Can we create object of abstract class?
 
 **No ❌ — you cannot create (instantiate) an object of a class that has an abstract method.**
 
+
 ---
 
-## Why?
+#### Why?
 
-A class that contains **at least one abstract method** is considered an **abstract class**.
+A class that contains **at least one abstract method** is considered an **abstract class**.  
 Python **prevents creating objects** of such classes because they are **incomplete**.
 
+
 ---
 
-## Example
+#### Example
 
 ```python
 from abc import ABC, abstractmethod
 
+```python
 class Animal(ABC):
 
     @abstractmethod
@@ -327,21 +355,22 @@ class Animal(ABC):
         pass
 ```
 
-### Attempt to Create an Object
+
+#### Attempt to Create an Object
 
 ```python
 a = Animal()   # ❌ Not allowed
 ```
 
 **Error:**
-
 ```
 TypeError: Can't instantiate abstract class Animal with abstract method make_sound
 ```
 
+
 ---
 
-## ✅ When CAN You Create an Object?
+#### ✅ When CAN You Create an Object?
 
 You can create an object **only after all abstract methods are implemented** in a subclass.
 
@@ -354,9 +383,10 @@ d = Dog()   # ✅ Allowed
 print(d.make_sound())
 ```
 
+
 ---
 
-## Special Case: Abstract Method With Implementation
+#### Special Case: Abstract Method With Implementation
 
 Even if an abstract method has a body, **you still cannot instantiate the class**:
 
@@ -372,9 +402,10 @@ class Vehicle(ABC):
 v = Vehicle()  # ❌ Still not allowed
 ```
 
+
 ---
 
-## Summary
+#### Summary
 
 | Question                                | Answer                                         |
 | --------------------------------------- | ---------------------------------------------- |
@@ -382,22 +413,35 @@ v = Vehicle()  # ❌ Still not allowed
 | Why?                                    | It has unimplemented abstract methods          |
 | When allowed?                           | After subclass implements all abstract methods |
 
+
 ---
 
-### ✅ One-Line Answer (for exams/interviews):
+#### ✅ One-Line Answer (for exams/interviews):
 
 > **No, we cannot create an object of a class containing abstract methods because it is incomplete and meant to be implemented by subclasses.**
 
+
+---
+
+#### Definition
+
 An Abstract Base Class (ABC) defines methods that must be implemented by its subclasses, ensuring that the subclasses follow a consistent structure. ABCs allow you to define common interfaces that various subclasses can implement while enforcing a level of abstraction.
 
-Python provides the abc module to define ABCs and enforce the implementation of abstract methods in subclasses.
+Python provides the `abc` module to define ABCs and enforce the implementation of abstract methods in subclasses.
 
-Example: This example shows an abstract class Animal with an abstract method sound() and a concrete subclass Dog that implements it.
 
-Abstract Methods
+---
+
+#### Example
+
+This example shows an abstract class `Animal` with an abstract method `sound()` and a concrete subclass `Dog` that implements it.
+
+**Abstract Methods:**  
 Abstract methods are methods that are defined in an abstract class but do not have an implementation. They serve as a blueprint for the subclasses, ensuring that they provide their own implementation.
 
+```python
 from abc import ABC, abstractmethod
+
 class Animal(ABC):
     @abstractmethod
     def sound(self):
@@ -409,34 +453,29 @@ class Dog(Animal):
 
 dog = Dog()
 print(dog.sound())
+```
 
-## Abstract Method in Python
 
-An abstract method in Python is a method that is declared in an abstract class but does not contain an implementation. It is essentially a blueprint for a method that subclasses must implement.
+---
+
+#### Key Characteristics
+
+**An abstract method in Python** is a method that is declared in an abstract class but does not contain an implementation. It is essentially a blueprint for a method that subclasses must implement.
 
 **Key characteristics:**
-- Declared using the `@abstractmethod` decorator from the `abc` module.
-- An abstract class (a class with at least one abstract method) cannot be instantiated directly.
-- Subclasses must provide concrete implementations for all inherited abstract methods.
+- Declared using the `@abstractmethod` decorator from the `abc` module
+- An abstract class (a class with at least one abstract method) cannot be instantiated directly
+- Subclasses must provide concrete implementations for all inherited abstract methods
 
-**Purpose:**
+**Purpose:**  
 Abstract methods enforce a common interface or contract across a hierarchy of classes, ensuring that all subclasses implement specific functionalities.
 
----
-
-### Can we create an object of an abstract class?
-
-**No ❌ — you cannot create (instantiate) an object of a class that has an abstract method.**
 
 ---
 
-#### Why?
+#### Additional Example: Shape Class with Multiple Abstract Methods
 
 A class that contains **at least one abstract method** is considered an **abstract class**. Python **prevents creating objects** of such classes because they are **incomplete**; they contain methods that have been declared but not yet implemented.
-
----
-
-#### Example
 
 ```python
 from abc import ABC, abstractmethod
@@ -497,65 +536,45 @@ class Logger(ABC):
 # l = Logger()  # ❌ Still not allowed
 ```
 
----
-
-#### Summary
-
-| Question                                | Answer                                         |
-| :-------------------------------------- | :--------------------------------------------- |
-| Can we create object of abstract class? | ❌ No                                           |
-| Why?                                    | It has unimplemented abstract methods          |
-| When allowed?                           | After subclass implements all abstract methods |
 
 ---
 
-##### ✅ One-Line Answer (for exams/interviews):
+## 🏢 KTree Computer Solutions – Interview Questions
 
-> **No, we cannot create an object of a class containing abstract methods because it is incomplete and meant to be implemented by subclasses.**
+**Topics Covered:**
+- What is decorator
+- What is generator
+- List comprehension
+- List vs tuple
+- What is Django, Flask, ORM
+- What is CSRF, Throttling, Middlewares
+- What is rate limiting
 
-An Abstract Base Class (ABC) defines methods that must be implemented by its subclasses, ensuring that the subclasses follow a consistent structure. ABCs allow you to define common interfaces that various subclasses can implement while enforcing a level of abstraction.
 
-Python provides the `abc` module to define ABCs and enforce the implementation of abstract methods in subclasses.
+### Coding Questions:
 
-**Example:** This example shows an abstract class `Animal` with an abstract method `sound()` and a concrete subclass `Dog` that implements it.
-
-**Abstract Methods**
-Abstract methods are methods that are defined in an abstract class but do not have an implementation. They serve as a blueprint for the subclasses, ensuring that they provide their own implementation.
-
+**Question 1:**
 ```python
-from abc import ABC, abstractmethod
-
-class Animal(ABC):
-    @abstractmethod
-    def sound(self):
-        pass
-
-class Dog(Animal):
-    def sound(self):
-        return "Bark"
-
-dog = Dog()
-print(dog.sound())
-```
-
-
-KTree Computer Solutions interview questions 
-
-what is decorator
-what is generator 
-list comprehension 
-list vs tuple 
-what is Django , flask , ORM 
-what is CSRF, Throttling, Middlewares
-what is rate limiting
-
 # a=[1,2,3]
 # b=a
 # b.append(4)
 # print(a)
 # print(b)
+```
 
+**Question 2:**
+```python
+def test_fun(a, lis=[]):
+    lis = [1, 2]
+    lis.append(a)
+    return lis
 
+print(test_fun(5))  # [1, 2, 5]
+print(test_fun(6))  # [1,2,6]
+```
+
+**Question 3:**
+```python
 # X=10
 
 # def outer():
@@ -567,43 +586,53 @@ what is rate limiting
 
 # outer()
 # print(X)
+```
 
 
-Zucol company interview questions 
+---
 
-1st round
-what is RAG and DJango , frameworks in python and challenges faced
-what are the libraries did you used and why 
-what is multiprocessing and multithreading
-what are the AWS you know 
-ABout projects
+## 🏢 Zucol Company – Interview Questions
 
-
-2nd ROund
-write a code with fast api with user creation api 
-
-3rd round
-what is DJango, celery and Redis 
-what are the voice tools u have used 
-how u connected twillio (NGROK)
-  ngrok is a tool that lets you expose a local server running on your machine to the public internet using a secure tunnel.
-
-  ngrok creates a public URL that forwards traffic to your local application.
-what are the channels in Django and middlwares
---------------------------------------------------------------------
+### 1st Round:
+- What is RAG and Django, frameworks in Python and challenges faced
+- What are the libraries did you used and why
+- What is multiprocessing and multithreading
+- What are the AWS you know
+- About projects
 
 
-TCS
-what is AI , GENAI , ML and DL
-what is the differecen between GENAI and RAG 
-what is Embedding
-what is chunking
-what is chunking overlap 
-what happens if any usersl query will get more context when we have only token 2048 but we got 4500 context how did you handles ?
-	myans: we can search few chunks and we will get top k chunks . remaining chunks also we will have important content then how did you handled 
-what is chunking types and retrival types 
-what is Vector Database and Vector store and what we can store inside both vector database and store
-what is Similarity search and what type of similarity search did you use and why 
-what embedding model and chunking library have you used and why 
-what vector database have you used and why 
-write a  python code to muliply 2 x 2 matrix with normal python code and using numpy 
+### 2nd Round:
+- Write a code with FastAPI with user creation API
+
+
+### 3rd Round:
+- What is Django, Celery and Redis
+- What are the voice tools you have used
+- How you connected Twilio (NGROK)
+  - **ngrok** is a tool that lets you expose a local server running on your machine to the public internet using a secure tunnel
+  - ngrok creates a public URL that forwards traffic to your local application
+- What are the channels in Django and middlewares
+
+
+---
+
+## 🏢 TCS – Interview Questions
+
+**Questions Asked:**
+
+1. What is AI, GenAI, ML and DL
+2. What is the difference between GenAI and RAG
+3. What is Embedding
+4. What is chunking
+5. What is chunking overlap
+6. What happens if any user's query will get more context when we have only token 2048 but we got 4500 context - how did you handle?
+   - **My answer:** We can search few chunks and we will get top k chunks. Remaining chunks also we will have important content then how did you handle
+7. What is chunking types and retrieval types
+8. What is Vector Database and Vector store and what we can store inside both vector database and store
+9. What is Similarity search and what type of similarity search did you use and why
+10. What embedding model and chunking library have you used and why
+11. What vector database have you used and why
+12. Write a Python code to multiply 2 x 2 matrix with normal Python code and using NumPy
+
+
+--- 
