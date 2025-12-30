@@ -111,3 +111,48 @@ Yes — this project is **a RAG-based Document Analysis System**.
 
 
 
+langchain and langraph 
+
+In LangGraph, State is the shared data object that carries context across the workflow.
+Nodes are individual functions that read and update this state.
+StateGraph is the orchestration layer that defines how the state flows between nodes, including order, branching, and termination.
+Together, they enable building stateful, multi-step AI agents.
+
+
+from langgraph.graph import StateGraph
+
+# 1. Define state structure
+class MyState(dict):
+    pass
+
+# 2. Define nodes
+def add_node(state):
+    state["value"] += 1
+    return state
+
+def multiply_node(state):
+    state["value"] *= 2
+    return state
+
+# 3. Build StateGraph
+graph = StateGraph(MyState)
+graph.add_node("add", add_node)
+graph.add_node("multiply", multiply_node)
+
+graph.set_entry_point("add")
+graph.add_edge("add", "multiply")
+graph.set_finish_point("multiply")
+
+app = graph.compile()
+
+# Run
+print(app.invoke({"value": 3}))  # {'value': 8}
+
+
+What this proves in an interview
+
+State flows between nodes
+
+Each node transforms state
+
+StateGraph controls execution order
