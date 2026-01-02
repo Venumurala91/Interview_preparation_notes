@@ -1,3 +1,12 @@
+## Q: How did you handle MRZ numbers on images of passports or other documents in your OCR project?
+
+A: I used an advanced OCR pipeline that included orientation correction and specific logic for MRZ (Machine Readable Zone) extraction. My approach involved:
+- Ensuring the image was properly oriented before text extraction.
+- Using a prompt-driven vision model to extract all passport fields, with special attention to MRZ lines and passport numbers.
+- Applying rules to distinguish between similar-looking characters (e.g., 'I' vs '1') based on passport number patterns.
+- Returning all extracted data in a clean, structured JSON format, with dates strictly in YYYY-MM-DD and missing fields as null.
+- Removing all special/non-printable characters for a clean output.
+This ensured high accuracy and reliability in extracting MRZ and other key details from passport images.
 A Production-ready UAE Document OCR API with:
 
 FastAPI
