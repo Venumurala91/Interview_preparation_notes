@@ -1,6 +1,8 @@
-Yes — based on the content of your uploaded **"document_analyzer_architecture.pdf"**, this project **is related to a RAG (Retrieval-Augmented Generation)** system.
+# RAG Document Analysis Project
 
-Here's how we can tell 👇
+## Overview
+
+This project is a **RAG-based Document Analysis System** that implements Retrieval-Augmented Generation for multi-document understanding, comparison, and Q&A using LLMs and FAISS embeddings.
 
 ---
 
@@ -34,6 +36,8 @@ The diagram and flow in your PDF show:
    * Combines query embedding retrieval + contextual LLM response.
 
 ---
+
+### 📊 System Architecture Diagram
 
 ```
           ┌────────────────────────┐
@@ -106,6 +110,45 @@ Yes — this project is **a RAG-based Document Analysis System**.
 
 ---
 
+## 📚 RAG Interview Questions & Answers
+
+### 11. What is context window issue in RAG?
+
+LLMs have a token limit, so retrieved data must be compressed or filtered before sending.
+
+**Key Points:**
+* Most LLMs have limited context windows (e.g., 4K, 8K, 16K, 32K tokens)
+* Retrieved chunks may exceed this limit
+* Solutions include:
+  - Chunk filtering and selection
+  - Summarization of retrieved content
+  - Re-ranking to prioritize most relevant chunks
+  - Using LLMs with larger context windows
+
+---
+
+### 12. What is re-ranking in RAG?
+
+Re-ranking improves results by reordering retrieved chunks to ensure the most relevant information is sent to the LLM.
+
+**What Re-ranking Does:**
+
+Re-ranking in RAG is the process of reordering retrieved documents using cross-encoders or LLMs to improve relevance before sending context to the LLM.
+
+**Common Re-ranking Methods:**
+
+1. **Cross-encoders**
+   * Models that score query-document pairs jointly
+   * More accurate than bi-encoders for relevance scoring
+   * Examples: `cross-encoder/ms-marco-MiniLM-L-12-v2`
+
+2. **LLM-based scoring**
+   * Use LLMs to evaluate and score retrieved chunks
+   * Can provide more nuanced relevance assessment
+   * Higher computational cost but better accuracy
+
+---
+
 ### 🧠 In short:
 
 > The **"Document Analyzer"** in your PDF is a **Retrieval-Augmented Generation (RAG)** system designed for **multi-document understanding, comparison, and Q&A** using **LLMs + FAISS embeddings**.
@@ -121,6 +164,8 @@ In LangGraph, **State** is the shared data object that carries context across th
 **StateGraph** is the orchestration layer that defines how the state flows between nodes, including order, branching, and termination.
 
 Together, they enable building stateful, multi-step AI agents.
+
+---
 
 ### Example Code
 
@@ -154,6 +199,16 @@ app = graph.compile()
 # Run
 print(app.invoke({"value": 3}))  # {'value': 8}
 ```
+
+---
+
+### 📝 One-Line Interview Summary
+
+| Concept        | Definition                   |
+| -------------- | ---------------------------- |
+| **State**      | Shared data dictionary       |
+| **Node**       | Function that modifies state |
+| **StateGraph** | Controls execution flow      |
 
 ---
 
