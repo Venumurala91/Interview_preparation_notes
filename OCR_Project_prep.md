@@ -62,6 +62,70 @@ The extension is extracted:
 ```python
 file_ext = image.filename.lower().split('.')[-1]
 ```
+Client Upload (JPG/PNG/PDF)
+         ↓
+    Validation
+         ↓
+   File Type Check
+         ↓
+    ┌────┴────┐
+    ↓         ↓
+  Image      PDF
+    ↓         ↓
+Read Bytes  Read Bytes → Convert to Image (PyMuPDF)
+    ↓         ↓
+    └────┬────┘
+         ↓
+   PIL Image Object
+         ↓
+Google Gemini AI (OCR)
+         ↓
+  Extracted Data (JSON)
+         ↓
+   Return to Client
+
+
+Used ngnix for 
+
+1. Reverse Proxy (Entry Point)
+
+Client Request → Nginx (Port 8000) → FastAPI App (Port 8000)
+
+Single entry point: All client requests go through Nginx first
+Hides backend: Clients don't directly access your FastAPI servers
+Security layer: Nginx sits between the internet and your application
+
+2. Load Balancing
+
+3. Large File Upload Handling
+
+client_max_body_size 200M;
+
+
+
+Internet
+    ↓
+Nginx (Port 8000)
+    ↓ (Load Balancer)
+    ├─→ FastAPI App Instance 1 (app:8000)
+    ├─→ FastAPI App Instance 2 (app:8000)  ← Can scale with docker-compose
+    └─→ FastAPI App Instance 3 (app:8000)
+
+middlewares
+	
+1. Nginx (receives request)
+   ↓
+2. FastAPI receives proxied request
+   ↓
+3. SlowAPIMiddleware (checks rate limit)
+   ↓
+4. FastAPI built-in middleware (exception handling)
+   ↓
+5. Your endpoint function
+   ↓
+6. Response flows back through middleware stack
+   ↓
+7. Nginx sends response to client
 
 You support four file formats:
 
