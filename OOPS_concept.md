@@ -1,0 +1,192 @@
+class Test:
+    def __init__(self, name, mobile_no):
+        self.name = name
+        self.mobile_no = mobile_no
+
+    def __str__(self):
+        return f"Name: {self.name}, Mobile: {self.mobile_no}"
+
+
+ob1 = Test("Venu", "9121700958")
+print(ob1)
+
+class Test:
+    def __init__(self, name, mobile_no):
+        self.name = name
+        self.mobile_no = mobile_no
+
+    def __str__(self):
+        return f"Name: {self.name}, Mobile: {self.mobile_no}"
+
+
+ob1 = Test("Venu", "9121700958")
+print(ob1)
+
+
+class testing_parent(Test):
+    
+    def calling_name(self):
+        print(self.name)
+        
+
+ob2=testing_parent("adas", "234234")
+
+
+
+class Vehicle:
+    
+    def __init__(self, brand, model, price):
+        self.brand = brand
+        self.model = model
+        self.price = price
+        
+    def __str__(self):
+        return f"Brand: {self.brand}, Model: {self.model}, Price: {self.price}"
+        
+    def start(self):
+        print("Vehicle is starting")
+        
+
+# Parent object
+vehi_obj = Vehicle("TATA", "Nexon", 25000, )
+print(vehi_obj)
+vehi_obj.start()
+
+
+class Car(Vehicle):
+    
+    def __init__(self, brand, model, price, fuel_type):
+        super().__init__(brand, model, price)
+        self.fuel_type = fuel_type
+
+    def start(self):
+        print(f"{self.brand} {self.model} is starting with {self.fuel_type}")
+
+
+# Child object
+car_obj = Car("TATA", "Harrier", 35000, "Diesel")
+print(car_obj)
+
+car_obj.start()
+
+
+
+With super() ✅
+
+Reuses parent constructor and methods
+
+Clean and maintainable code
+
+Supports method resolution order (MRO)
+
+
+
+class MathUtils:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(MathUtils.add(5, 3))  # 8
+
+
+When to use @staticmethod
+
+✅ When logic is related to the class
+✅ When you don’t need instance or class variables
+✅ Utility/helper functions
+
+Interview one-liner
+
+Use @staticmethod when a method does not access class or instance data.
+
+class Vehicle:
+    wheels = 4
+
+    def __init__(self, brand):
+        self.brand = brand
+
+    @classmethod
+    def change_wheels(cls, count):
+        cls.wheels = count
+
+Vehicle.change_wheels(6)
+print(Vehicle.wheels)  # 6
+
+
+Use @classmethod when a method needs to modify or access class variables.
+
+
+
+class Person:
+    def __init__(self, age):
+        self.age = age   # public variable
+
+
+p = Person(25)
+
+print("Initial age:", p.age)
+
+
+
+# Setting invalid value
+p.age = -10   # ❌ allowed
+print("After setting invalid age:", p.age)
+
+
+
+
+
+class Person:
+    def __init__(self, age):
+        self._age = age   # protected variable
+
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, value):
+        if value < 0:
+            print("Invalid age! Age cannot be negative.")
+            return
+        self._age = value
+
+
+p = Person(25)
+
+print("Initial age:", p.age)
+
+# Valid update
+p.age = 30
+print("After valid update:", p.age)
+
+# Invalid update
+p.age = -10   # ❌ blocked
+print("After invalid update attempt:", p.age)
+
+
+What is Polymorphism? (1-line definition)
+
+Polymorphism means “one interface, many behaviors”.
+The same method name behaves differently for different objects.
+
+class Vehicle:
+    def start(self):
+        print("Vehicle is starting")
+
+
+class Car(Vehicle):
+    def start(self):
+        print("Car is starting with engine")
+
+
+class Bike(Vehicle):
+    def start(self):
+        print("Bike is starting with kick")
+
+
+# Polymorphism in action
+vehicles = [Car(), Bike(), Vehicle()]
+
+for v in vehicles:
+    v.start()
