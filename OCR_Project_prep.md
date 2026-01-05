@@ -28,6 +28,117 @@ This ensured high accuracy and reliability in extracting MRZ and other key detai
 
 ---
 
+## Complete MRZ Handling Flow
+
+```
+Passport Image (with MRZ)
+         ↓
+Orientation Correction (if needed)
+         ↓
+Gemini Vision AI reads entire passport
+         ↓
+Extracts MRZ lines + visual text
+         ↓
+Character Disambiguation (I vs 1, O vs 0)
+         ↓
+Pattern-based validation (passport format)
+         ↓
+Clean special characters
+         ↓
+Convert dates to YYYY-MM-DD
+         ↓
+Validate required fields
+         ↓
+Return structured JSON
+```
+
+### How MRZ Extraction Works in Your Project
+
+#### 1. **Prompt-Based MRZ Extraction**
+
+You use a **vision-based AI approach** with Google Gemini. The key prompt instruction:
+
+```python
+prompt = """
+Pay special attention to the passport number and other alphanumeric codes (e.g., MRZ lines).
+If a character could be a capital letter "I" or the digit "1", choose the correct one based on typical passport number patterns.
+Do NOT convert capital letters to digits or digits to letters automatically.
+"""
+```
+
+#### 2. **Character Disambiguation**
+
+Your approach addresses common MRZ OCR problems:
+
+| Similar Characters | How You Handle It                            |
+| ------------------ | -------------------------------------------- |
+| **I vs 1**         | AI decides based on passport number patterns |
+| **O vs 0**         | Context-aware recognition                    |
+| **S vs 5**         | Pattern-based selection                      |
+
+**Example**: Indian passports start with a letter (like "J1234567"), so the AI knows "J" is a letter, not a digit.
+
+#### 3. **Orientation Correction**
+
+```python
+prompt = """
+If the provided image contains text that is not properly oriented, 
+correct its orientation before extracting the text.
+"""
+```
+
+#### 4. **Data Validation**
+
+Required MRZ fields validated:
+- Passport Number (`id`)
+- Date of Birth (`dob`)
+- Country Code (`code`)
+- Issue Date (`issuedate`)
+- Expiry Date (`expirydate`)
+- Nationality
+
+#### 5. **Clean Output**
+
+```python
+prompt = """
+Remove all special characters such as newline (\n), tab (\t), 
+or any other non-printable characters from the text.
+"""
+```
+
+MRZ special characters (`<`, `<<`, etc.) are automatically cleaned.
+
+#### 6. **Date Format Standardization**
+
+MRZ dates converted from `YYMMDD` format to `YYYY-MM-DD`.
+
+### Interview Answer for MRZ Handling
+
+**Q: How do you handle MRZ extraction?**
+
+**A:** "I use Google's Gemini Vision AI with a carefully crafted prompt that:
+
+1. **Automatically corrects image orientation** before reading
+2. **Pays special attention to MRZ lines** and alphanumeric codes
+3. **Intelligently disambiguates similar characters** (I vs 1, O vs 0) based on passport number patterns - for example, knowing Indian passports start with a letter followed by digits
+4. **Removes MRZ special characters** (like `<` and `<<`) for clean output
+5. **Standardizes date formats** from MRZ format to YYYY-MM-DD
+6. **Validates all critical MRZ fields** (passport number, DOB, country code, dates, nationality)
+
+This vision-based approach is more robust than traditional OCR because it understands context and patterns, not just character shapes."
+
+### Why This Approach Works Better
+
+| Traditional OCR              | Your Vision AI Approach            |
+| ---------------------------- | ---------------------------------- |
+| Struggles with I vs 1        | Context-aware disambiguation       |
+| Requires pre-processing      | Auto-corrects orientation          |
+| Fixed character recognition  | Pattern-based validation           |
+| Needs MRZ-specific libraries | Single AI model handles everything |
+| Brittle to image quality     | Robust to variations               |
+
+---
+
 ## Complete Request Flow: Client to Response
 
 ### Step-by-Step Request Processing
