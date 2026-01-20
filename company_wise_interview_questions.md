@@ -636,3 +636,22 @@ print(test_fun(6))  # [1,2,6]
 
 
 --- 
+interview - citimedia
+
+Create one dataframe and print only columns 
+using set to find duplicates 
+what is the difference between append and extend 
+------>append() → adds ONE item
+------>extend() → adds MANY items
+what is the difference between set and list
+list:
+✔ Insertion order is preserved
+✔ You can access elements by index
+
+set:
+✔ Order is not guaranteed
+✔ You cannot access by index
+what is DNS 
+what is static and class methods 
+what is .py and .pyc 
+
