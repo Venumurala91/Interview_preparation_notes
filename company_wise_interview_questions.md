@@ -635,6 +635,75 @@ print(test_fun(6))  # [1,2,6]
 12. Write a Python code to multiply 2 x 2 matrix with normal Python code and using NumPy
 
 
+
+TCS telephonic interview 
+
+what is encoder         
+what is decoder
+what is attention mechanism 
+what is cnn , ann 
+what is vector 
+what is datascience 
+What are Q, K, V?
+
+Use cosine similarity when direction (meaning) matters, Euclidean distance when physical distance matters, and dot product when embeddings are normalized and speed is critical.
+
+
+What is a Vector?
+📌 Definition (Interview Answer)
+
+A vector is a list of numbers that represents data in a mathematical space.
+One-Line Interview Summary ⭐
+
+A vector is a numerical representation, and an embedding is a vector that captures semantic meaning of data.
+
+simaliry search  ( ANN) 
+similarity metrics used 
+
+Cosine similarity 
+    We use cosine similarity when semantic meaning matters more than vector magnitude.
+
+Euclid Distance 
+Euclidean Distance – Physical Distance
+    📌 What it measures
+
+    Straight-line distance
+
+    Considers both magnitude and direction
+When to Use Euclidean Distance
+
+    Image embeddings
+
+    Audio embeddings
+
+    Spatial data
+
+    Face recognition
+
+    Clustering
+
+Dot product 
+
+Dot Product – Fast & Efficient
+📌 What it measures
+
+Alignment × magnitude
+
+Larger value = more similar
+
+
+What is hallucination?
+
+Answer:
+When a model generates confident but incorrect information, it's called hallucination.
+what is MCP 
+
+MCP (Model Context Protocol) is an open protocol that defines how AI models (LLMs) communicate with external tools, data sources, and services in a standard, secure, and reusable way.
+What is a Transformer?
+
+Answer:
+Transformer is a neural network architecture based on self-attention, allowing models to understand context across long text sequences efficiently.
+
 --- 
 interview - citimedia
 

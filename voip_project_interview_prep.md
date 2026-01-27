@@ -89,3 +89,16 @@ def login(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
 *   **Response time:** Reduced significantly (e.g., 150ms → 50ms).
 *   **Audit log:** Still saved safely in the background.
 *   **Throughput:** Non-blocking execution improves overall system performance.
+
+
+# FreeSWITCH ESL Settings
+FREESWITCH_ESL_HOST: str = "127.0.0.1"
+FREESWITCH_ESL_PORT: int = 8021
+FREESWITCH_ESL_PASSWORD: str = "ClueCon"
+
+# Gateway Webhook Settings (Go Service Integration)
+GATEWAY_WEBHOOK_URL: str = "http://host.docker.internal:8080/api/v1/gateway-webhook"
+GATEWAY_WEBHOOK_TIMEOUT: int = 10  # seconds
+GATEWAY_WEBHOOK_ENABLED: bool = True
+
+FreeSWITCH is a powerful, open-source telephony platform designed to route and manipulate audio, video, and text communication. It acts as the core engine for many Voice over IP (VoIP) systems, including the one you are building.
