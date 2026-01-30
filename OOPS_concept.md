@@ -2,6 +2,7 @@
 
 ## Table of Contents
 - [Basic Class Structure](#basic-class-structure)
+- [Class vs Instance Variables](#class-vs-instance-variables)
 - [Inheritance](#inheritance)
 - [Static Methods](#static-methods)
 - [Class Methods](#class-methods)
@@ -26,6 +27,34 @@ class Test:
 
 ob1 = Test("Venu", "9121700958")
 print(ob1)
+```
+
+---
+
+## Class vs Instance Variables
+
+### Instance Variables
+- **Definition**: Variables defined inside `__init__` using `self`.
+- **Scope**: Unique to each object instance.
+- **Use Case**: Storing data specific to an object (e.g., `name`, `age`).
+
+### Static (Class) Variables
+- **Definition**: Variables defined directly inside the class body.
+- **Scope**: Shared among **all** instances of the class.
+- **Use Case**: Storing class-level data shared by all objects (e.g., `company_name`, `configuration`).
+
+```python
+class Employee:
+    company_name = "Tech Corp"  # Static/Class Variable (Shared)
+
+    def __init__(self, name):
+        self.name = name        # Instance Variable (Unique)
+
+e1 = Employee("Alice")
+e2 = Employee("Bob")
+
+print(e1.company_name)  # Tech Corp
+print(e2.company_name)  # Tech Corp
 ```
 
 ---
@@ -73,24 +102,11 @@ car_obj = Car("TATA", "Harrier", 35000, "Diesel")
 print(car_obj)
 car_obj.start()
 ```
-What is the super keyword in Python?
 
-super() is used to call methods or constructors of a parent (super) class from a child (sub) class.
-
-### Simple Inheritance Example
-
-```python
-class testing_parent(Test):
-    
-    def calling_name(self):
-        print(self.name)
-        
-
-ob2 = testing_parent("adas", "234234")
-```
+### What is the `super()` keyword?
+`super()` is used to call methods or constructors of a parent (super) class from a child (sub) class. It allows you to reuse parent logic and supports Method Resolution Order (MRO).
 
 ### Benefits of Using `super()` ✅
-
 - Reuses parent constructor and methods
 - Clean and maintainable code
 - Supports method resolution order (MRO)
@@ -100,8 +116,8 @@ ob2 = testing_parent("adas", "234234")
 ## Static Methods
 
 ### What is `@staticmethod`?
-
-A static method doesn't access instance (`self`) or class (`cls`) variables. It's a utility function that belongs to the class namespace.
+- **Definition**: A method bound to the class but does **not** assume access to `self` (instance) or `cls` (class).
+- **Use Case**: Utility functions that perform a task in isolation. Logic belongs to the class but doesn't modify state.
 
 ```python
 class MathUtils:
@@ -112,22 +128,15 @@ class MathUtils:
 print(MathUtils.add(5, 3))  # 8
 ```
 
-### When to Use `@staticmethod`
-
-✅ When logic is related to the class  
-✅ When you don't need instance or class variables  
-✅ Utility/helper functions
-
-**Interview One-Liner:**  
-> Use `@staticmethod` when a method does not access class or instance data.
+✅ **When to use**: Information is self-contained and doesn't depend on the object state.
 
 ---
 
 ## Class Methods
 
 ### What is `@classmethod`?
-
-A class method receives the class (`cls`) as the first parameter and can modify class-level variables.
+- **Definition**: A method that receives the class (`cls`) as the first argument instead of the instance.
+- **Use Case**: Accessing or modifying **class state** (static variables) or acting as alternative constructors.
 
 ```python
 class Vehicle:
@@ -144,8 +153,7 @@ Vehicle.change_wheels(6)
 print(Vehicle.wheels)  # 6
 ```
 
-**Interview One-Liner:**  
-> Use `@classmethod` when a method needs to modify or access class variables.
+✅ **When to use**: You need to modify a static variable or create a factory method.
 
 ---
 
@@ -203,7 +211,6 @@ print("After invalid update attempt:", p.age)
 ## Polymorphism
 
 ### What is Polymorphism? (1-line definition)
-
 **Polymorphism means "one interface, many behaviors".**  
 The same method name behaves differently for different objects.
 
@@ -243,10 +250,12 @@ Vehicle is starting
 
 ## Summary
 
-| Concept           | Key Point                                                                     |
-| ----------------- | ----------------------------------------------------------------------------- |
-| **Inheritance**   | Child class inherits from parent using `super()`                              |
-| **Static Method** | Use `@staticmethod` for utility functions that don't need instance/class data |
-| **Class Method**  | Use `@classmethod` to modify class-level variables                            |
-| **Encapsulation** | Use `@property` to control access and validation                              |
-| **Polymorphism**  | Same method name, different behaviors across classes                          |
+| Concept               | Key characteristics                                     |
+| --------------------- | ------------------------------------------------------- |
+| **Instance Variable** | Unique to object, defined in `self`.                    |
+| **Static Variable**   | Shared by all instances, defined in class body.         |
+| **Static Method**     | `@staticmethod`. Utility, no access to `cls` or `self`. |
+| **Class Method**      | `@classmethod`. Access/modify class state (`cls`).      |
+| **Inheritance**       | reuse logic using `super()`.                            |
+| **Encapsulation**     | Control access using `@property`.                       |
+| **Polymorphism**      | Same interface, different behavior.                     |
