@@ -73,6 +73,9 @@ car_obj = Car("TATA", "Harrier", 35000, "Diesel")
 print(car_obj)
 car_obj.start()
 ```
+What is the super keyword in Python?
+
+super() is used to call methods or constructors of a parent (super) class from a child (sub) class.
 
 ### Simple Inheritance Example
 
