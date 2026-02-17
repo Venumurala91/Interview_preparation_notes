@@ -20,6 +20,14 @@ print(flatten_list(a))
 
 
 # output= a=[1,2,3,[4,5,[6,7,[8,9],10]]]
+
+n = 10
+
+a, b = 0, 1
+for _ in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+
 ======================================================================
 CREATE DATABASE company_db;
 
