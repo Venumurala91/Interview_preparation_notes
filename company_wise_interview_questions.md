@@ -157,7 +157,7 @@ To return a readable string showing the object’s key information.
 ---
 
 | Method     | Purpose                                  | Example Output                                             |
-| ----------- | ---------------------------------------- | ---------------------------------------------------------- |
+| ---------- | ---------------------------------------- | ---------------------------------------------------------- |
 | `__repr__` | Developer/debug representation of object | `<Candidate(id=1, name='John Doe', status='Shortlisted')>` |
 | `__str__`  | User-friendly display representation     | `John Doe - Shortlisted`                                   |
 
@@ -256,7 +256,7 @@ Each lambda closes over the same `i` (which becomes 2 after loop ends).
 ## 🧾 **Summary Table**
 
 | Company                        | Focus Area            | Topics Covered                                 |
-| ------------------------------- | --------------------- | ---------------------------------------------- |
+| ------------------------------ | --------------------- | ---------------------------------------------- |
 | **Algo Fusion Technologies**   | Backend + Python Core | JWT, Threading, Decorators, Django REST, MySQL |
 | **Nehish Technologies (Pune)** | AI + LLMs + Vector DB | RAG, Embeddings, Milvus, Chunking, Tokens      |
 
@@ -306,13 +306,13 @@ A **Python framework** is a **set of tools, libraries, and rules built using Pyt
 
 #### Difference between Python language and Python frameworks
 
-| Aspect | Python Language | Python Framework |
-|------|----------------|------------------|
-| What it is | A programming language | A tool built using Python |
-| Purpose | Write programs | Build applications faster |
-| Dependency | Independent | Depends on Python |
-| Scope | Basic logic & syntax | Provides structure & features |
-| Example | `if`, `for`, functions | Django, Flask, FastAPI |
+| Aspect     | Python Language        | Python Framework              |
+| ---------- | ---------------------- | ----------------------------- |
+| What it is | A programming language | A tool built using Python     |
+| Purpose    | Write programs         | Build applications faster     |
+| Dependency | Independent            | Depends on Python             |
+| Scope      | Basic logic & syntax   | Provides structure & features |
+| Example    | `if`, `for`, functions | Django, Flask, FastAPI        |
 
 ---
 
@@ -723,4 +723,45 @@ set:
 what is DNS 
 what is static and class methods 
 what is .py and .pyc 
+
+
+
+
+Tessolve semiconductor private limited
+
+what is list vs tuple and real time examples used in projects
+
+Sort list of values [2,3,4,1,5] in ascending order  without any built in function
+
+Create a class with two variables and initialize those two variables using constructor.
+Create a method to add those 2 variables and return the value.
+
+create a Dataframe with 3 columns and 3 rows and print only columns
+
+
+
+Question do avg of c of unique values of b
+
+ans_below : 
+
+
+import pandas as pd
+
+data1 = {
+    "a": [1,2,3,4,5],
+    "b": [6,7,8,6,10],
+    "c": [11,12,13,14,15]
+}
+
+df1 = pd.DataFrame(data1)
+
+result = df1.groupby("b")["c"].mean(0)
+
+result = df1,groupby("b")["c"].mean(0)
+
+
+print(result)
+
+
+Using matplotlib plot a graph with any Dataframe 
 
