@@ -765,3 +765,15 @@ print(result)
 
 Using matplotlib plot a graph with any Dataframe 
 
+
+
+PWC interview questions 
+
+
+1. how did we design api using Django and fast api what is the structure 
+2. How to reduce latency for particular user getting more time other users are very fast responding well 
+3. What is CI-CD pipeline and what is GitHub actions how we did this deployment in AWS 
+4. How did you Debug the python code
+5. Did you worked cosmo db 
+    6. How did we connect sqlalchemy with python
+7.what is GIL
