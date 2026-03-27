@@ -106,3 +106,14 @@ Types of Attention (Interview Important)
     Multiple attention layers run in parallel
 
     Each head captures different relationships
+
+
+what is context in prompt engineering 
+    context is crucial in promt engineering because it helps AI understands the background and intent behind the request . providing context can lead to more accurate and relevant responses also AI can better grasp what the user is looking for 
+
+How to handle ambigouse prompts 
+    To handle ambigouse prompts you can clarify the request by asking follow-up questions or providing examples 
+what is prompt and query 
+what is STAR method in prompting 
+what is keyword search and semantic search 
+what is model Quantization 
