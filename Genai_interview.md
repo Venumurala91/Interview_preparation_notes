@@ -116,4 +116,8 @@ How to handle ambigouse prompts
 what is prompt and query 
 what is STAR method in prompting 
 what is keyword search and semantic search 
-what is model Quantization 
+what is model Quantization
+
+what are Guardrails in GenAI 
+
+Guardrails are validation and control mechanisms applied before and after LLM execution to ensure safe, accurate, and structured outputs.”
