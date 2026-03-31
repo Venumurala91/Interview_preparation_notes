@@ -277,3 +277,12 @@ This repository serves as a **complete Python + Full Stack interview preparation
 Backend Developers | Full Stack Developers | Python Engineers | Django/Flask Developers
 
 --
+
+
+when working Devops code migrations automations we got one error 
+it is blocking office url with HTTPS and i changes this to HTTP then it works for me 
+
+Forced HTTP Protocol: The migrator will now ignore any "HTTPS" requests from the server and strictly use your defined http://192.168.0.31 address. This will bypass any SSL handshake or certificate errors you've been seeing.
+Audit Match: If your .env starts with http://, your clone commands will now start with http://.
+
+
