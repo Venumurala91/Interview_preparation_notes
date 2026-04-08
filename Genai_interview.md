@@ -44,6 +44,48 @@ Alignment × magnitude
 Larger value = more similar
 
 
+
+How to evaluate RAG answers ? 
+
+RAGAS
+TruLens
+LangChain
+from langchain.evaluation.qa import QAEvalChain
+from langchain.evaluation.criteria import 
+CriteriaEvalChain ( RAG Evaluation with context )
+
+Using LangChain, we evaluate RAG systems with QAEvalChain for correctness and CriteriaEvalChain for custom metrics like faithfulness and relevance. These chains use LLM-as-a-judge to score responses, helping us detect hallucinations and improve system quality.”
+
+
+use RAGAS Framework 
+    step: convert input to dataset format and pass thiis to evaluator 
+
+    We pass question, generated answer, retrieved context, and ground truth into RAGAS. It uses LLM-based evaluation to compute metrics like faithfulness and relevance. These metrics help us detect hallucinations and improve retrieval quality.”
+
+    Human evaluation 
+
+Input we can pass in RAGAS For Evaluation 
+
+{
+  "question": "What is AI?",
+  "answer": "AI stands for Artificial Intelligence",
+  "contexts": ["Artificial Intelligence is the simulation of human intelligence"],
+  "ground_truth": "Artificial Intelligence is the simulation of human intelligence"
+}
+
+output 
+
+{
+  "scores": {
+    "faithfulness": 0.92,
+    "answer_relevancy": 0.95,
+    "context_precision": 0.90
+    }
+}
+
+
+
+
 What is hallucination?
 
 Answer:
@@ -121,3 +163,53 @@ what is model Quantization
 what are Guardrails in GenAI 
 
 Guardrails are validation and control mechanisms applied before and after LLM execution to ensure safe, accurate, and structured outputs.”
+
+
+what are LLM settings 
+
+Here are the LLM parameters explained simply:
+
+---
+
+**🔢 Max Tokens**
+Sets the maximum length of the model's response. Think of it as a word limit — the model stops generating once it hits this limit.
+
+---
+
+**🔥 Temperature**
+Controls the randomness of the output. Lower (e.g., 0.2) is focused and factual; higher (e.g., 0.8) is creative and unpredictable.
+
+---
+
+**🛑 Stop Sequences**
+Stops the model from generating more text as soon as a specific word or character sequence appears.
+*   **Example:** `stop = ["\n", "END"]` (Stops at a new line or the word "END").
+
+---
+
+**🎯 Top-p (Nucleus Sampling)**
+Adds up the most likely words until their total probability crosses your threshold **'p'**. The model then only picks from this group, ensuring the response stays relevant while allowing for variety.
+
+---
+
+**🏆 Top-k Sampling**
+Limits the model to only choose from the top `k` most probable next words. Like giving the model only 10 options to pick from instead of the whole dictionary.
+
+---
+
+**🔁 Frequency Penalty**
+Discourages the model from **repeating words it already used**. Higher value = less repetition in the output.
+
+---
+
+**🚫 Presence Penalty**
+Discourages the model from **bringing back topics/words already mentioned**. Pushes the model to introduce new ideas rather than revisiting old ones.
+
+---
+
+> 💡 **Quick Tip**: `Frequency Penalty` = avoids word repetition | `Presence Penalty` = avoids topic repetition — they sound similar but target different things!
+
+what challenges did you faced when using ai tools like claude ai , copitlot , antigravity 
+
+ 
+I was  generating code using cluade ai and iam gettting weird symbol on api response so i asked to remove symbol it was creating another function to remove the symbol for post processing for unneccessarily the majob issue i was found when using cluade 
