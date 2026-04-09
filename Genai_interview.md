@@ -1,215 +1,311 @@
-Use cosine similarity when direction (meaning) matters, Euclidean distance when physical distance matters, and dot product when embeddings are normalized and speed is critical.
+# 🤖 GenAI & LLM Interview Preparation Notes
 
+> A comprehensive reference for GenAI, LLM, RAG, and Prompt Engineering interview questions.
 
-What is a Vector?
-📌 Definition (Interview Answer)
+---
 
-A vector is a list of numbers that represents data in a mathematical space.
-One-Line Interview Summary ⭐
+## 📚 Table of Contents
 
-A vector is a numerical representation, and an embedding is a vector that captures semantic meaning of data.
+- [Vectors & Embeddings](#vectors--embeddings)
+- [Similarity Search (ANN)](#similarity-search-ann)
+- [RAG Evaluation](#rag-evaluation)
+- [Hallucination](#hallucination)
+- [MCP – Model Context Protocol](#mcp--model-context-protocol)
+- [Transformer Architecture](#transformer-architecture)
+- [Attention Mechanisms](#attention-mechanisms)
+- [Encoder & Decoder](#encoder--decoder)
+- [Prompt Engineering](#prompt-engineering)
+- [LLM Settings & Parameters](#llm-settings--parameters)
+- [Guardrails in GenAI](#guardrails-in-genai)
+- [Real-World Experience](#real-world-experience)
 
-simaliry search  ( ANN) 
-similarity metrics used 
+---
 
-Cosine similarity 
-    We use cosine similarity when semantic meaning matters more than vector magnitude.
+## Vectors & Embeddings
 
-Euclid Distance 
-Euclidean Distance – Physical Distance
-    📌 What it measures
+### What is a Vector?
 
-    Straight-line distance
+> **One-Line Answer:** A vector is a numerical representation, and an embedding is a vector that captures the semantic meaning of data.
 
-    Considers both magnitude and direction
-When to Use Euclidean Distance
+A **vector** is a list of numbers that represents data in a mathematical space.
 
-    Image embeddings
+An **embedding** is a special type of vector that captures the *semantic meaning* of data (text, image, audio, etc.), making it possible to compare concepts by distance or similarity.
 
-    Audio embeddings
+---
 
-    Spatial data
+## Similarity Search (ANN)
 
-    Face recognition
+Approximate Nearest Neighbor (ANN) search relies on **similarity metrics** to find the most relevant vectors. The three primary metrics are:
 
-    Clustering
+### 1. 🔵 Cosine Similarity — *When Meaning Matters*
 
-Dot product 
+Measures the **angle** between two vectors, ignoring magnitude.
 
-Dot Product – Fast & Efficient
-📌 What it measures
+- ✅ Use when **semantic meaning** matters more than vector size
+- ✅ Best for: text embeddings, document search, NLP tasks
 
-Alignment × magnitude
+```
+Cosine Similarity = (A · B) / (|A| × |B|)
+Range: -1 (opposite) to 1 (identical)
+```
 
-Larger value = more similar
+### 2. 📏 Euclidean Distance — *Physical Distance*
 
+Measures the **straight-line distance** between two points in space.
 
+- Considers both **magnitude and direction**
+- ✅ Best for: image embeddings, audio embeddings, spatial data, face recognition, clustering
 
-How to evaluate RAG answers ? 
+```
+Euclidean Distance = √(Σ(Aᵢ - Bᵢ)²)
+```
 
-RAGAS
-TruLens
-LangChain
-from langchain.evaluation.qa import QAEvalChain
-from langchain.evaluation.criteria import 
-CriteriaEvalChain ( RAG Evaluation with context )
+### 3. ⚡ Dot Product — *Fast & Efficient*
 
-Using LangChain, we evaluate RAG systems with QAEvalChain for correctness and CriteriaEvalChain for custom metrics like faithfulness and relevance. These chains use LLM-as-a-judge to score responses, helping us detect hallucinations and improve system quality.”
+Measures **alignment × magnitude**. Larger value = more similar.
 
+- ✅ Best for: **normalized embeddings** where speed is critical
+- Used in large-scale retrieval systems
 
-use RAGAS Framework 
-    step: convert input to dataset format and pass thiis to evaluator 
+---
 
-    We pass question, generated answer, retrieved context, and ground truth into RAGAS. It uses LLM-based evaluation to compute metrics like faithfulness and relevance. These metrics help us detect hallucinations and improve retrieval quality.”
+> 💡 **Quick Rule:**
+> - **Cosine** → direction (meaning) matters
+> - **Euclidean** → physical/spatial distance matters
+> - **Dot Product** → embeddings are normalized and speed is critical
 
-    Human evaluation 
+---
 
-Input we can pass in RAGAS For Evaluation 
+## RAG Evaluation
 
+### How to Evaluate RAG Answers?
+
+Three main approaches:
+
+---
+
+### 1. RAGAS Framework
+
+**RAGAS** is the most popular framework for automated RAG evaluation using LLM-as-a-judge.
+
+**Input format:**
+```json
 {
   "question": "What is AI?",
   "answer": "AI stands for Artificial Intelligence",
   "contexts": ["Artificial Intelligence is the simulation of human intelligence"],
   "ground_truth": "Artificial Intelligence is the simulation of human intelligence"
 }
+```
 
-output 
-
+**Output scores:**
+```json
 {
   "scores": {
     "faithfulness": 0.92,
     "answer_relevancy": 0.95,
     "context_precision": 0.90
-    }
+  }
 }
+```
 
-
-
-
-What is hallucination?
-
-Answer:
-When a model generates confident but incorrect information, it's called hallucination.
-what is MCP 
-
-MCP (Model Context Protocol) is an open protocol that defines how AI models (LLMs) communicate with external tools, data sources, and services in a standard, secure, and reusable way.
-What is a Transformer?
-
-Answer:
-Transformer is a neural network architecture based on self-attention, allowing models to understand context across long text sequences efficiently.
-
-
-how CHATGPT works
-
-ChatGPT converts user input into tokens, processes them through a transformer-based neural network using attention, predicts the next most likely tokens, and generates a response one token at a time based on learned patterns from training data.
-
-or 
-
-When a user asks a question, ChatGPT tokenizes the input, converts tokens into embeddings, processes them using a transformer architecture with self-attention to understand context, and generates a response one token at a time based on probability distributions learned during training.
-
-What is Self-Attention? (Short Interview Answer)
-
-Self-attention allows a model to look at all words in a sentence at once and decide which words are important for understanding each word.
-
-Why Do We Need Self-Attention?
-
-Traditional models read text left to right and forget long-range context.
-
-Self-attention allows the model to:
-
-    Understand context
-
-    Handle long sentences
-
-    Capture relationships between words
-
-what is encoder and decoder 
-
-In transformer architectures, the encoder processes the input to create a context-aware representation, and the decoder uses this representation to generate output token by token. This separation allows models to both understand and generate language effectively.
-
-
-Types of Attention (Interview Important)
-1️⃣ Self-Attention
-
-    Words attend to each other
-
-    Used inside transformers
-
-    Core of ChatGPT
-
-2️⃣ Cross-Attention
-
-    Decoder attends to encoder output
-
-    Used in translation & summarization
-
-3️⃣ Multi-Head Attention
-
-    Multiple attention layers run in parallel
-
-    Each head captures different relationships
-
-
-what is context in prompt engineering 
-    context is crucial in promt engineering because it helps AI understands the background and intent behind the request . providing context can lead to more accurate and relevant responses also AI can better grasp what the user is looking for 
-
-How to handle ambigouse prompts 
-    To handle ambigouse prompts you can clarify the request by asking follow-up questions or providing examples 
-what is prompt and query 
-what is STAR method in prompting 
-what is keyword search and semantic search 
-what is model Quantization
-
-what are Guardrails in GenAI 
-
-Guardrails are validation and control mechanisms applied before and after LLM execution to ensure safe, accurate, and structured outputs.”
-
-
-what are LLM settings 
-
-Here are the LLM parameters explained simply:
+**Interview Answer:**
+> *"We pass question, generated answer, retrieved context, and ground truth into RAGAS. It uses LLM-based evaluation to compute metrics like faithfulness and relevance. These metrics help us detect hallucinations and improve retrieval quality."*
 
 ---
 
-**🔢 Max Tokens**
-Sets the maximum length of the model's response. Think of it as a word limit — the model stops generating once it hits this limit.
+### 2. LangChain Evaluation
+
+```python
+from langchain.evaluation.qa import QAEvalChain
+from langchain.evaluation.criteria import CriteriaEvalChain  # For RAG with context
+```
+
+**Interview Answer:**
+> *"Using LangChain, we evaluate RAG systems with `QAEvalChain` for correctness and `CriteriaEvalChain` for custom metrics like faithfulness and relevance. These chains use LLM-as-a-judge to score responses, helping us detect hallucinations and improve system quality."*
 
 ---
 
-**🔥 Temperature**
-Controls the randomness of the output. Lower (e.g., 0.2) is focused and factual; higher (e.g., 0.8) is creative and unpredictable.
+### 3. TruLens
+
+Another popular evaluation framework for tracking and evaluating LLM application quality.
 
 ---
 
-**🛑 Stop Sequences**
-Stops the model from generating more text as soon as a specific word or character sequence appears.
-*   **Example:** `stop = ["\n", "END"]` (Stops at a new line or the word "END").
+### 4. Human Evaluation
+
+Manual review by domain experts — the gold standard but expensive and slow.
 
 ---
 
-**🎯 Top-p (Nucleus Sampling)**
-Adds up the most likely words until their total probability crosses your threshold **'p'**. The model then only picks from this group, ensuring the response stays relevant while allowing for variety.
+## Hallucination
+
+### What is Hallucination?
+
+> When a model generates **confident but incorrect information**, it is called **hallucination**.
+
+Hallucinations are a core challenge in LLM-based systems, which is why RAG evaluation frameworks (RAGAS, TruLens) include **faithfulness scores** to detect them.
 
 ---
 
-**🏆 Top-k Sampling**
-Limits the model to only choose from the top `k` most probable next words. Like giving the model only 10 options to pick from instead of the whole dictionary.
+## MCP – Model Context Protocol
+
+### What is MCP?
+
+> **MCP (Model Context Protocol)** is an open protocol that defines how AI models (LLMs) communicate with external tools, data sources, and services in a **standard, secure, and reusable** way.
+
+Think of it as a **universal connector** — instead of building custom integrations for every tool, MCP provides a single standard for LLMs to interact with external systems.
 
 ---
 
-**🔁 Frequency Penalty**
-Discourages the model from **repeating words it already used**. Higher value = less repetition in the output.
+## Transformer Architecture
+
+### What is a Transformer?
+
+> A **Transformer** is a neural network architecture based on **self-attention**, allowing models to understand context across long text sequences efficiently.
+
+### How Does ChatGPT Work?
+
+> *"When a user asks a question, ChatGPT **tokenizes** the input, converts tokens into **embeddings**, processes them using a **transformer architecture with self-attention** to understand context, and generates a response **one token at a time** based on probability distributions learned during training."*
+
+**Step-by-step:**
+1. User input → **Tokenization**
+2. Tokens → **Embeddings** (numerical vectors)
+3. Embeddings → **Transformer layers** (self-attention + feed-forward)
+4. Model predicts **next token** based on learned probabilities
+5. Repeat until response is complete
 
 ---
 
-**🚫 Presence Penalty**
-Discourages the model from **bringing back topics/words already mentioned**. Pushes the model to introduce new ideas rather than revisiting old ones.
+## Attention Mechanisms
+
+### What is Self-Attention?
+
+> Self-attention allows a model to **look at all words in a sentence at once** and decide which words are important for understanding each word.
+
+**Why is it needed?**
+Traditional models (RNNs) read left-to-right and struggle with long-range dependencies. Self-attention solves this by allowing every token to attend to every other token simultaneously.
 
 ---
 
-> 💡 **Quick Tip**: `Frequency Penalty` = avoids word repetition | `Presence Penalty` = avoids topic repetition — they sound similar but target different things!
+### Types of Attention
 
-what challenges did you faced when using ai tools like claude ai , copitlot , antigravity 
+| Type                     | Description                                                                       | Used In                    |
+| ------------------------ | --------------------------------------------------------------------------------- | -------------------------- |
+| **Self-Attention**       | Words attend to each other within the same sequence                               | Core of GPT, BERT          |
+| **Cross-Attention**      | Decoder attends to encoder output                                                 | Translation, Summarization |
+| **Multi-Head Attention** | Multiple attention layers run in parallel, each capturing different relationships | All transformer models     |
 
- 
-I was  generating code using cluade ai and iam gettting weird symbol on api response so i asked to remove symbol it was creating another function to remove the symbol for post processing for unneccessarily the majob issue i was found when using cluade 
+---
+
+## Encoder & Decoder
+
+### What are Encoder and Decoder?
+
+> *"In transformer architectures, the **encoder** processes the input to create a context-aware representation, and the **decoder** uses this representation to generate output token by token."*
+
+| Component             | Role                                             | Example Models |
+| --------------------- | ------------------------------------------------ | -------------- |
+| **Encoder only**      | Understanding tasks (classification, embeddings) | BERT           |
+| **Decoder only**      | Generation tasks                                 | GPT, LLaMA     |
+| **Encoder + Decoder** | Seq-to-seq tasks (translation, summarization)    | T5, BART       |
+
+---
+
+## Prompt Engineering
+
+### What is Context in Prompt Engineering?
+
+> Context is crucial in prompt engineering because it helps the AI understand the **background and intent** behind the request. Providing context leads to more accurate and relevant responses.
+
+---
+
+### How to Handle Ambiguous Prompts?
+
+- Ask clarifying follow-up questions
+- Provide examples (few-shot prompting)
+- Break the prompt into smaller, specific sub-questions
+- Use structured formats like JSON or bullet points to constrain output
+
+---
+
+### Key Concepts to Know
+
+| Concept                | Description                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Prompt**             | The instruction or input given to the model                                              |
+| **Query**              | The specific question or search term within a prompt                                     |
+| **STAR Method**        | Structure: Situation → Task → Action → Result (used in prompts for structured responses) |
+| **Keyword Search**     | Matches exact words/terms in documents                                                   |
+| **Semantic Search**    | Matches based on meaning using embeddings (ANN similarity search)                        |
+| **Model Quantization** | Reducing model precision (e.g., FP32 → INT8) to shrink size and improve inference speed  |
+
+---
+
+## LLM Settings & Parameters
+
+| Parameter                    | What It Controls                                                | Example                            |
+| ---------------------------- | --------------------------------------------------------------- | ---------------------------------- |
+| **Max Tokens**               | Maximum response length (like a word limit)                     | `max_tokens = 512`                 |
+| **Temperature**              | Randomness of output. Low = focused/factual, High = creative    | `0.2` (factual) / `0.8` (creative) |
+| **Stop Sequences**           | Stops generation when a specific string is found                | `stop = ["\n", "END"]`             |
+| **Top-p (Nucleus Sampling)** | Only picks from tokens whose cumulative probability exceeds `p` | `top_p = 0.9`                      |
+| **Top-k Sampling**           | Only picks from top `k` most probable next tokens               | `top_k = 50`                       |
+| **Frequency Penalty**        | Discourages repeating words already used                        | Reduces word repetition            |
+| **Presence Penalty**         | Discourages revisiting topics already mentioned                 | Encourages new ideas               |
+
+> 💡 **Key Distinction:**
+> - `Frequency Penalty` = avoids **word** repetition
+> - `Presence Penalty` = avoids **topic** repetition
+
+---
+
+## Guardrails in GenAI
+
+### What are Guardrails?
+
+> **Guardrails** are validation and control mechanisms applied **before and after LLM execution** to ensure safe, accurate, and structured outputs.
+
+**Examples of guardrails:**
+- Input filtering (block harmful prompts)
+- Output validation (ensure structured JSON, detect hallucinations)
+- PII detection (prevent leaking personal data)
+- Toxicity classifiers (block offensive content)
+
+**Popular libraries:** `Guardrails AI`, `NeMo Guardrails` (NVIDIA), `LLM Guard`
+
+---
+
+## Real-World Experience
+
+### Challenges Faced Using AI Tools (Claude, Copilot, etc.)
+
+**Problem:** When generating code using Claude AI, the API response contained unwanted symbols. Claude's suggested fix was to create an **entirely new post-processing function** just to strip the symbols — an unnecessarily complex solution.
+
+**Key Lesson:**
+> AI tools sometimes over-engineer solutions. The right approach was to fix the **root cause** (the prompt or API call configuration) rather than adding a separate cleaning step. Always review AI-generated solutions critically and prefer **minimal, targeted fixes** over adding new layers of code.
+
+---
+
+## 📝 Quick Revision Cheatsheet
+
+```
+Vectors        → List of numbers representing data
+Embeddings     → Vectors capturing semantic meaning
+Cosine Sim     → Angle between vectors (meaning matters)
+Euclidean      → Straight-line distance (magnitude matters)
+Dot Product    → Alignment × magnitude (fast, normalized vectors)
+RAGAS          → RAG evaluation: faithfulness, relevancy, precision
+Hallucination  → Model generates confident but wrong info
+MCP            → Standard protocol for LLM ↔ tools communication
+Transformer    → Self-attention based neural network architecture
+Self-Attention → Every token attends to every other token
+Guardrails     → Pre/post LLM controls for safe, structured output
+Temperature    → Controls randomness (low=factual, high=creative)
+Top-p          → Cumulative probability threshold for token sampling
+Top-k          → Limit next token choice to top k candidates
+```
+
+---
+
+*Last updated: 2025 | Focus: GenAI, LLM, RAG, Prompt Engineering*
