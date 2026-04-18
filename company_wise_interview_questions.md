@@ -1,5 +1,3 @@
-
-
 # 💼 Company-wise Python & AI Interview Questions
 
 ---
@@ -9,33 +7,37 @@
 ### 🧩 Topics Discussed
 
 #### 1. Project Discussions
+
 - Detailed explanation of projects handled
 - Technologies, architecture, and scalability
 
-
 #### 2. JWT Authentication
+
 **Modules Used:**
+
 - `djangorestframework-simplejwt`
 - `rest_framework`
 - `jwt`
 
 **Purpose:** Used for secure token-based authentication in Django REST APIs
 
-
 #### 3. Python Slicing (Coding Problem – 1)
+
 Used for accessing subsets of lists, strings, or tuples.
 
 **Example:**
+
 ```python
 arr = [1, 2, 3, 4, 5]
 print(arr[1:4])  # [2, 3, 4]
 ```
 
-
 #### 4. Decorator (Coding Problem – 1)
+
 A function that wraps another function to modify its behavior.
 
 **Example:**
+
 ```python
      def deco(func):
          def wrapper():
@@ -91,17 +93,16 @@ Used to convert complex data types (like QuerySets or Models) into JSON.
 
    -- WHERE clause
    SELECT * FROM employees WHERE salary > 50000;
-   ```
-
+```
 
 #### 10. Inheritance and Its Types
 
 **Types of Inheritance:**
+
 - **Single Inheritance:** One class inherits another
 - **Multiple Inheritance:** A class inherits from multiple classes
 - **Multilevel Inheritance:** Inheritance chain across multiple levels
 - **Hierarchical Inheritance:** Multiple classes inherit from one base class
-
 
 #### 11. Singleton Architecture
 
@@ -109,18 +110,9 @@ Design pattern ensuring only one instance of a class exists.
 
 **Example:**
 
-      ```python
-      class Singleton:
-          _instance = None
-          def __new__(cls):
-              if cls._instance is None:
-                  cls._instance = super().__new__(cls)
-              return cls._instance
-      ```
+    ``python       class Singleton:           _instance = None           def __new__(cls):               if cls._instance is None:                   cls._instance = super().__new__(cls)               return cls._instance       ``
 
 ---
-
-
 
 ## 🧩 Special Methods in Python
 
@@ -128,15 +120,17 @@ Design pattern ensuring only one instance of a class exists.
 
 `__repr__` is a special method in Python that defines how an object is represented as a string — mainly for **debugging** and **developer readability**.
 
-**🎯 Purpose:**  
+**🎯 Purpose:**
 To return a readable string showing the object’s key information.
 
 **Without `__repr__`:**
+
 ```
 <__main__.Candidate object at 0x0000028B5F8D3A90>
 ```
 
 **With `__repr__`:**
+
 ```
 <Candidate(id=1, name='John Doe', status='Shortlisted')>
 ```
@@ -151,18 +145,18 @@ To return a readable string showing the object’s key information.
 
 ### 🧠 In One Line
 
-> `__repr__` → for **developers** (debugging)  
+> `__repr__` → for **developers** (debugging)
 > `__str__` → for **users** (display)
 
 ---
 
-| Method     | Purpose                                  | Example Output                                             |
-| ---------- | ---------------------------------------- | ---------------------------------------------------------- |
+| Method       | Purpose                                  | Example Output                                               |
+| ------------ | ---------------------------------------- | ------------------------------------------------------------ |
 | `__repr__` | Developer/debug representation of object | `<Candidate(id=1, name='John Doe', status='Shortlisted')>` |
 | `__str__`  | User-friendly display representation     | `John Doe - Shortlisted`                                   |
 
-> 🧩 **In short:**  
-> `__repr__` → for developers (debugging)  
+> 🧩 **In short:**
+> `__repr__` → for developers (debugging)
 > `__str__` → for users (display)
 
 ---
@@ -172,24 +166,24 @@ To return a readable string showing the object’s key information.
 ### 🧩 AI & LLM Focused Questions
 
 #### 1. Explain your Face Search AI Project
+
 - Explained architecture, embedding generation, Milvus integration, and search flow
 
-
 #### 2. How Image Embeddings Work
+
 - Each image is converted into a numeric vector representation using deep learning models like `Insightface` or `ResNet`
 
-
 #### 3. How You Get All Embeddings
+
 - By iterating through all images, encoding them via a pretrained model, and storing in a vector database
 
-
 #### 4. What Embedding Model You Used
+
 - Used **`insightface(buffalo_l)`** face recognition model (based on ResNet architecture)
 
-
 #### 5. Why You Chose Milvus Database
-- Optimized for **vector similarity search** — efficient for finding similar embeddings quickly
 
+- Optimized for **vector similarity search** — efficient for finding similar embeddings quickly
 
 #### 6. How You Created Schema in Milvus
 
@@ -205,34 +199,34 @@ index_params = {"metric_type": METRIC_TYPE, "index_type": "IVF_FLAT", "params": 
 self.collection.create_index(field_name="embedding", index_params=index_params)
 ```
 
-
 #### 7. What Is RAG (Retrieval-Augmented Generation)
+
 - Combines **retrieval** (fetching context from documents) + **generation** (LLM response)
 - Helps LLMs answer from external knowledge sources
-
 
 #### 8. When Passing a PDF – How Text Converts to Embeddings
 
 **Steps:**
+
 1. Extract text using OCR or PDF parser
 2. Split text into chunks
 3. Convert chunks into vector embeddings using a model like `text-embedding-3-large`
 4. Store vectors in a vector DB (Milvus, Pinecone, FAISS)
 
-
 #### 9. What Is a Token & Why Convert Text to Tokens
+
 - Tokens are **basic text units (words/subwords)** that models understand
 - Text is converted to tokens before being fed into an LLM
-
 
 #### 10. What Is Chunking & Chunk Overlap
 
 **Chunking:**
+
 - Splitting text into smaller parts (like paragraphs) for processing
 
 **Overlap:**
-- A small repeated section between chunks to preserve context continuity
 
+- A small repeated section between chunks to preserve context continuity
 
 #### 11. Output of This Code
 
@@ -244,6 +238,7 @@ print([f() for f in func])
 ```
 
 **Output:**
+
 ```
 [2, 2, 2]
 ```
@@ -255,8 +250,8 @@ Each lambda closes over the same `i` (which becomes 2 after loop ends).
 
 ## 🧾 **Summary Table**
 
-| Company                        | Focus Area            | Topics Covered                                 |
-| ------------------------------ | --------------------- | ---------------------------------------------- |
+| Company                              | Focus Area            | Topics Covered                                 |
+| ------------------------------------ | --------------------- | ---------------------------------------------- |
 | **Algo Fusion Technologies**   | Backend + Python Core | JWT, Threading, Decorators, Django REST, MySQL |
 | **Nehish Technologies (Pune)** | AI + LLMs + Vector DB | RAG, Embeddings, Milvus, Chunking, Tokens      |
 
@@ -264,23 +259,26 @@ Each lambda closes over the same `i` (which becomes 2 after loop ends).
 
 ## 🏢 Brixbit.io (Chennai) – Interview Questions and Answers
 
-### Q1: What is Python and what are frameworks? 
+### Q1: What is Python and what are frameworks?
 
 #### What is Python language? 🐍
 
-**Python** is a **programming language**.  
+**Python** is a **programming language**.
 It defines **rules and syntax** that let you write instructions for a computer.
 
 **Key features of Python:**
+
 - Easy to read and write
 - Interpreted (runs line by line)
 - General-purpose (web, data science, AI, automation, games, etc.)
 - Large standard library
 
 **Example (Python language):**
+
 ```python
 print("Hello, world!")
 ```
+
 This is pure Python code using the language itself.
 
 ---
@@ -290,38 +288,39 @@ This is pure Python code using the language itself.
 A **Python framework** is a **set of tools, libraries, and rules built using Python** to help you build applications **faster and more easily**.
 
 **Frameworks provide:**
+
 - Pre-written code
 - Project structure
 - Built-in solutions for common problems (routing, database, security, etc.)
 
 **Examples of Python frameworks:**
+
 - **Django** – full-stack web framework
 - **Flask** – lightweight web framework
 - **FastAPI** – modern API framework
 - **Pandas** – data analysis framework
 - **TensorFlow / PyTorch** – machine learning frameworks
 
-
 ---
 
 #### Difference between Python language and Python frameworks
 
-| Aspect     | Python Language        | Python Framework              |
-| ---------- | ---------------------- | ----------------------------- |
-| What it is | A programming language | A tool built using Python     |
-| Purpose    | Write programs         | Build applications faster     |
-| Dependency | Independent            | Depends on Python             |
-| Scope      | Basic logic & syntax   | Provides structure & features |
+| Aspect     | Python Language            | Python Framework              |
+| ---------- | -------------------------- | ----------------------------- |
+| What it is | A programming language     | A tool built using Python     |
+| Purpose    | Write programs             | Build applications faster     |
+| Dependency | Independent                | Depends on Python             |
+| Scope      | Basic logic & syntax       | Provides structure & features |
 | Example    | `if`, `for`, functions | Django, Flask, FastAPI        |
 
 ---
 
 #### Simple analogy 🚗
+
 - **Python language** = **English grammar**
 - **Python framework** = **A book template (novel, newspaper, magazine)**
 
 Grammar lets you write sentences, templates help you write faster and in a structured way.
-
 
 ---
 
@@ -331,14 +330,12 @@ Grammar lets you write sentences, templates help you write faster and in a struc
 
 **No ❌ — you cannot create (instantiate) an object of a class that has an abstract method.**
 
-
 ---
 
 #### Why?
 
-A class that contains **at least one abstract method** is considered an **abstract class**.  
+A class that contains **at least one abstract method** is considered an **abstract class**.
 Python **prevents creating objects** of such classes because they are **incomplete**.
-
 
 ---
 
@@ -355,7 +352,6 @@ class Animal(ABC):
         pass
 ```
 
-
 #### Attempt to Create an Object
 
 ```python
@@ -363,10 +359,10 @@ a = Animal()   # ❌ Not allowed
 ```
 
 **Error:**
+
 ```
 TypeError: Can't instantiate abstract class Animal with abstract method make_sound
 ```
-
 
 ---
 
@@ -382,7 +378,6 @@ class Dog(Animal):
 d = Dog()   # ✅ Allowed
 print(d.make_sound())
 ```
-
 
 ---
 
@@ -402,24 +397,21 @@ class Vehicle(ABC):
 v = Vehicle()  # ❌ Still not allowed
 ```
 
-
 ---
 
 #### Summary
 
 | Question                                | Answer                                         |
 | --------------------------------------- | ---------------------------------------------- |
-| Can we create object of abstract class? | ❌ No                                           |
+| Can we create object of abstract class? | ❌ No                                          |
 | Why?                                    | It has unimplemented abstract methods          |
 | When allowed?                           | After subclass implements all abstract methods |
-
 
 ---
 
 #### ✅ One-Line Answer (for exams/interviews):
 
 > **No, we cannot create an object of a class containing abstract methods because it is incomplete and meant to be implemented by subclasses.**
-
 
 ---
 
@@ -429,14 +421,13 @@ An Abstract Base Class (ABC) defines methods that must be implemented by its sub
 
 Python provides the `abc` module to define ABCs and enforce the implementation of abstract methods in subclasses.
 
-
 ---
 
 #### Example
 
 This example shows an abstract class `Animal` with an abstract method `sound()` and a concrete subclass `Dog` that implements it.
 
-**Abstract Methods:**  
+**Abstract Methods:**
 Abstract methods are methods that are defined in an abstract class but do not have an implementation. They serve as a blueprint for the subclasses, ensuring that they provide their own implementation.
 
 ```python
@@ -455,7 +446,6 @@ dog = Dog()
 print(dog.sound())
 ```
 
-
 ---
 
 #### Key Characteristics
@@ -463,13 +453,13 @@ print(dog.sound())
 **An abstract method in Python** is a method that is declared in an abstract class but does not contain an implementation. It is essentially a blueprint for a method that subclasses must implement.
 
 **Key characteristics:**
+
 - Declared using the `@abstractmethod` decorator from the `abc` module
 - An abstract class (a class with at least one abstract method) cannot be instantiated directly
 - Subclasses must provide concrete implementations for all inherited abstract methods
 
-**Purpose:**  
+**Purpose:**
 Abstract methods enforce a common interface or contract across a hierarchy of classes, ensuring that all subclasses implement specific functionalities.
-
 
 ---
 
@@ -494,6 +484,7 @@ class Shape(ABC):
 ```
 
 **Error when attempting to instantiate `Shape`:**
+
 ```
 TypeError: Can't instantiate abstract class Shape with abstract methods area, perimeter
 ```
@@ -536,12 +527,12 @@ class Logger(ABC):
 # l = Logger()  # ❌ Still not allowed
 ```
 
-
 ---
 
 ## 🏢 KTree Computer Solutions – Interview Questions
 
 **Topics Covered:**
+
 - What is decorator
 - What is generator
 - List comprehension
@@ -550,10 +541,10 @@ class Logger(ABC):
 - What is CSRF, Throttling, Middlewares
 - What is rate limiting
 
-
 ### Coding Questions:
 
 **Question 1:**
+
 ```python
 # a=[1,2,3]
 # b=a
@@ -563,6 +554,7 @@ class Logger(ABC):
 ```
 
 **Question 2:**
+
 ```python
 def test_fun(a, lis=[]):
     lis = [1, 2]
@@ -574,6 +566,7 @@ print(test_fun(6))  # [1,2,6]
 ```
 
 **Question 3:**
+
 ```python
 # X=10
 
@@ -581,38 +574,37 @@ print(test_fun(6))  # [1,2,6]
 #     X=20
 #     def inner():
 #         print(X)
-    
+  
 #     inner()
 
 # outer()
 # print(X)
 ```
 
-
 ---
 
 ## 🏢 Zucol Company – Interview Questions
 
 ### 1st Round:
+
 - What is RAG and Django, frameworks in Python and challenges faced
 - What are the libraries did you used and why
 - What is multiprocessing and multithreading
 - What are the AWS you know
 - About projects
 
-
 ### 2nd Round:
+
 - Write a code with FastAPI with user creation API
 
-
 ### 3rd Round:
+
 - What is Django, Celery and Redis
 - What are the voice tools you have used
 - How you connected Twilio (NGROK)
   - **ngrok** is a tool that lets you expose a local server running on your machine to the public internet using a secure tunnel
   - ngrok creates a public URL that forwards traffic to your local application
 - What are the channels in Django and middlewares
-
 
 ---
 
@@ -634,20 +626,17 @@ print(test_fun(6))  # [1,2,6]
 11. What vector database have you used and why
 12. Write a Python code to multiply 2 x 2 matrix with normal Python code and using NumPy
 
+TCS telephonic interview
 
-
-TCS telephonic interview 
-
-what is encoder         
+what is encoder
 what is decoder
-what is attention mechanism 
-what is cnn , ann 
-what is vector 
-what is datascience 
+what is attention mechanism
+what is cnn , ann
+what is vector
+what is datascience
 What are Q, K, V?
 
 Use cosine similarity when direction (meaning) matters, Euclidean distance when physical distance matters, and dot product when embeddings are normalized and speed is critical.
-
 
 What is a Vector?
 📌 Definition (Interview Answer)
@@ -657,13 +646,13 @@ One-Line Interview Summary ⭐
 
 A vector is a numerical representation, and an embedding is a vector that captures semantic meaning of data.
 
-simaliry search  ( ANN) 
-similarity metrics used 
+simaliry search  ( ANN)
+similarity metrics used
 
-Cosine similarity 
+Cosine similarity
     We use cosine similarity when semantic meaning matters more than vector magnitude.
 
-Euclid Distance 
+Euclid Distance
 Euclidean Distance – Physical Distance
     📌 What it measures
 
@@ -682,7 +671,7 @@ When to Use Euclidean Distance
 
     Clustering
 
-Dot product 
+Dot product
 
 Dot Product – Fast & Efficient
 📌 What it measures
@@ -691,12 +680,11 @@ Alignment × magnitude
 
 Larger value = more similar
 
-
 What is hallucination?
 
 Answer:
 When a model generates confident but incorrect information, it's called hallucination.
-what is MCP 
+what is MCP
 
 MCP (Model Context Protocol) is an open protocol that defines how AI models (LLMs) communicate with external tools, data sources, and services in a standard, secure, and reusable way.
 What is a Transformer?
@@ -704,12 +692,13 @@ What is a Transformer?
 Answer:
 Transformer is a neural network architecture based on self-attention, allowing models to understand context across long text sequences efficiently.
 
---- 
+---
+
 interview - citimedia
 
-Create one dataframe and print only columns 
-using set to find duplicates 
-what is the difference between append and extend 
+Create one dataframe and print only columns
+using set to find duplicates
+what is the difference between append and extend
 ------>append() → adds ONE item
 ------>extend() → adds MANY items
 what is the difference between set and list
@@ -720,12 +709,9 @@ list:
 set:
 ✔ Order is not guaranteed
 ✔ You cannot access by index
-what is DNS 
-what is static and class methods 
-what is .py and .pyc 
-
-
-
+what is DNS
+what is static and class methods
+what is .py and .pyc
 
 Tessolve semiconductor private limited
 
@@ -738,12 +724,9 @@ Create a method to add those 2 variables and return the value.
 
 create a Dataframe with 3 columns and 3 rows and print only columns
 
-
-
 Question do avg of c of unique values of b
 
-ans_below : 
-
+ans_below :
 
 import pandas as pd
 
@@ -759,21 +742,66 @@ result = df1.groupby("b")["c"].mean(0)
 
 result = df1,groupby("b")["c"].mean(0)
 
-
 print(result)
 
+Using matplotlib plot a graph with any Dataframe
 
-Using matplotlib plot a graph with any Dataframe 
+PWC interview questions
 
-
-
-PWC interview questions 
-
-
-1. how did we design api using Django and fast api what is the structure 
-2. How to reduce latency for particular user getting more time other users are very fast responding well 
-3. What is CI-CD pipeline and what is GitHub actions how we did this deployment in AWS 
+1. how did we design api using Django and fast api what is the structure
+2. How to reduce latency for particular user getting more time other users are very fast responding well
+3. What is CI-CD pipeline and what is GitHub actions how we did this deployment in AWS
 4. How did you Debug the python code
-5. Did you worked cosmo db 
-    6. How did we connect sqlalchemy with python
-7.what is GIL
+5. Did you worked cosmo db
+   6. How did we connect sqlalchemy with python
+   7.what is GIL
+
+
+LTM mindtree inteview questions 
+
+
+a, *b, c=[1,2,3,4,5]
+
+print(a)
+print(b)
+print(c)
+
+output : 
+
+
+```
+1
+[2, 3, 4]
+5
+```
+
+l = [i*i if i%2==0 else i**i for i in range(10)]
+print(l)
+
+case i 
+
+**m**= [[**0**]*****3**for**_**in**range(**3**)]
+
+**m**[**0**][**0**] **=**99
+
+[[99, 0, 0], [0, 0, 0], [0, 0, 0]]
+
+case II
+
+m=[[0]*3]*3
+
+m[0][0]=99
+
+```
+[[99, 0, 0], [99, 0, 0], [99, 0, 0]]
+```
+
+if model is underfitting on training data what we can do to reduce this 
+
+what is LSTM and its architecture 
+
+what is Geni and ml 
+
+what is self attension mechanism and how this works 
+
+what is transformer
