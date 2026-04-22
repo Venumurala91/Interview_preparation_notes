@@ -756,9 +756,7 @@ PWC interview questions
    6. How did we connect sqlalchemy with python
    7.what is GIL
 
-
-LTM mindtree inteview questions 
-
+LTM mindtree inteview questions
 
 a, *b, c=[1,2,3,4,5]
 
@@ -766,8 +764,7 @@ print(a)
 print(b)
 print(c)
 
-output : 
-
+output :
 
 ```
 1
@@ -778,7 +775,7 @@ output :
 l = [i*i if i%2==0 else i**i for i in range(10)]
 print(l)
 
-case i 
+case i
 
 **m**= [[**0**]*****3**for**_**in**range(**3**)]
 
@@ -796,12 +793,19 @@ m[0][0]=99
 [[99, 0, 0], [99, 0, 0], [99, 0, 0]]
 ```
 
-if model is underfitting on training data what we can do to reduce this 
+if model is underfitting on training data what we can do to reduce this
 
-what is LSTM and its architecture 
+what is LSTM and its architecture
 
-what is Geni and ml 
+what is Geni and ml
 
-what is self attension mechanism and how this works 
+what is self attension mechanism and how this works
 
 what is transformer
+
+Phenom cloud company interivew questions second round
+
+Let's say you have created a FastAPI chat app, right, Chatbot. Okay. What it will do is, when you ask a question related to FastAPI, it will fetch the documents and it will give you the answer. Yes, sir. Okay. Now, when user asks that question, right, you need to store it in your chat database so that user can see his chat history even after logout and login. Correct? Okay, yes, sir. So in that scenario, you want user ID where which user asked this question. Okay? Okay. For that, front-end won't send you the user ID. Okay. So how do you get the user ID then using FastAPI?
+
+
+ANS: We extract the user ID from a **JWT token (or session)** using authentication middleware in **FastAPI**.
